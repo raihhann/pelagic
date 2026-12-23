@@ -367,10 +367,10 @@
     }
     .tile-sub { font-size: 14px; color: rgba(248,251,253,0.85); }
 
-    /* Interactive 3-Tab Switcher */
+    /* Interactive 4-Tab Switcher */
     .tab-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       border: 1px solid var(--carbon-400);
       border-top: none;
       border-radius: 0 0 8px 8px;
@@ -618,16 +618,20 @@
 
     <div class="tab-bar">
       <button class="tab-btn active" onclick="setTab(0, this)">
-        <div class="tab-title">Stand-off command</div>
-        <div class="tab-desc">Resilient multi-path relay keeps control alive even in contested waters.</div>
+        <div class="tab-title">Encrypted stand-off</div>
+        <div class="tab-desc">End-to-end encrypted multi-path relay keeps control alive 10+ km from shore.</div>
       </button>
       <button class="tab-btn" onclick="setTab(1, this)">
-        <div class="tab-title">Continuous seabed watch</div>
-        <div class="tab-desc">24/7 underwater acoustic monitoring alerts command before cables snap.</div>
+        <div class="tab-title">Multi-node sea mesh</div>
+        <div class="tab-desc">Deploy multiple buoys in a chain to extend range deep offshore without satellites.</div>
       </button>
       <button class="tab-btn" onclick="setTab(2, this)">
-        <div class="tab-title">Zero-China sovereignty</div>
-        <div class="tab-desc">Clean European architecture with hardware-level tamper protection.</div>
+        <div class="tab-title">Tamper key-erase</div>
+        <div class="tab-desc">Physical enclosure breach triggers instant automatic key erasure in milliseconds.</div>
+      </button>
+      <button class="tab-btn" onclick="setTab(3, this)">
+        <div class="tab-title">24/7 seabed watch</div>
+        <div class="tab-desc">Continuous underwater acoustic monitoring alerts command before cables snap.</div>
       </button>
     </div>
   </section>
@@ -766,16 +770,20 @@
 
     const tabs = [
       {
-        title: "Command from shore, 10+ km away",
-        copy: "Operators steer underwater vehicles and monitor live feeds from a safe onshore room instead of an exposed boat in rough swells."
+        title: "Encrypted command from shore, 10+ km away",
+        copy: "Operators steer underwater vehicles and monitor encrypted live feeds from a safe onshore room instead of an exposed boat in rough swells."
+      },
+      {
+        title: "Chain multiple buoys to extend sea coverage",
+        copy: "Drop multiple Pelagic nodes across coastal or offshore corridors to form a self-healing encrypted mesh, extending range without satellites."
+      },
+      {
+        title: "Automatic key-erase on physical tampering",
+        copy: "If an enclosure is opened or tampered with at sea, Pelagic automatically zeroizes all encryption keys in milliseconds to protect mission data."
       },
       {
         title: "Detect anchor-drag sabotage early",
         copy: "Continuous underwater acoustic watch flags suspicious vessels and seabed disturbances in real time, before critical links are severed."
-      },
-      {
-        title: "Sovereign by design, tamper-safe",
-        copy: "Engineered for European defense and critical infrastructure with zero untrusted foreign technology and instant physical key protection."
       }
     ];
 

@@ -39,9 +39,11 @@ The robot goes underwater. The worker is left holding the line.
 
 ### What Pelagic Delivers
 * **0 Crew on the Water:** Eliminates continuous $40k–$80k/day standby vessel charters for persistent harbor and resident turbine watch.
-* **Stand-Off Command (10+ km):** Resilient multi-path relay keeps control alive even in contested waters.
+* **Encrypted Stand-Off Command (10+ km):** End-to-end encrypted multi-path relay keeps control alive even in contested waters.
+* **Multi-Node Sea Mesh:** Deploy multiple Pelagic buoys in a chain to extend connectivity deep offshore without satellites.
+* **Instant Tamper Key-Erase:** If the enclosure is opened or breached at sea, all encryption keys are automatically erased in milliseconds.
 * **Continuous Seabed Watch:** 24/7 underwater acoustic monitoring alerts command before critical links are severed.
-* **Zero-China Sovereignty:** Clean European architecture with hardware-level physical tamper protection.
+* **Zero-China Sovereignty:** Clean European architecture built for ports, offshore energy, and naval defense.
 
 ---
 
