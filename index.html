@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelagic | Sovereign Maritime Relay &amp; Seabed Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --carbon-950: #030304;
+      --carbon-900: #060709;
+      --carbon-800: #0a0c0e;
+      --carbon-700: #111316;
+      --carbon-400: rgba(47, 50, 54, 0.55);
+      --carbon-300: #3c3f43;
+      --bone-50: #f8fbfd;
+      --bone-300: #dee2e8;
+      --bone-400: #cdd2d8;
+      --bone-500: #b7bec5;
+      --bone-700: #8e949a;
+      --bone-800: #757a7f;
+      --accent: #ef4444;
+      --sage-700: #285045;
+      --mist-700: #2a4a65;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--carbon-900);
+      color: var(--bone-50);
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: 'Geist Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Fixed Nav */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: rgba(6, 7, 9, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--carbon-700);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--bone-50);
+    }
+    .wordmark-bar {
+      width: 2px;
+      height: 16px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--bone-700);
+    }
+    .nav-links a { transition: color 0.18s; }
+    .nav-links a:hover { color: var(--bone-50); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--bone-300);
+      border-color: var(--bone-300);
+      color: var(--carbon-950);
+    }
+    .btn-primary:hover {
+      background: var(--bone-50);
+      border-color: var(--bone-50);
+    }
+    .btn-secondary {
+      background: var(--carbon-800);
+      border-color: rgba(35, 38, 42, 0.9);
+      color: var(--bone-300);
+    }
+    .btn-secondary:hover {
+      background: var(--carbon-700);
+      border-color: var(--carbon-300);
+      color: var(--bone-50);
+    }
+
+    /* Full-Bleed 100svh Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 32px 56px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--carbon-400);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/problem.jpg') center/cover no-repeat;
+      filter: brightness(0.52) contrast(1.08);
+      transform: scale(1.04);
+      animation: slow-zoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes slow-zoom {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      50% { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); }
+      100% { transform: scale(1.11) translate3d(1%, -1.4%, 0); }
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #060709 0%, rgba(6,7,9,0.78) 28%, rgba(6,7,9,0.28) 65%, rgba(6,7,9,0.55) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1256px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      max-width: 780px;
+      text-wrap: balance;
+    }
+    .hero-title .hi-red { color: #f87171; }
+    .hero-title strong { font-weight: 500; color: var(--bone-400); }
+    .hero-sub {
+      margin-top: 18px;
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      color: var(--bone-500);
+      max-width: 600px;
+      line-height: 1.45;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Container & Eyebrows */
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 96px 32px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--bone-700);
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+    }
+    .pixel-glyph {
+      width: 8px;
+      height: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+    }
+    .pixel-glyph span { background: var(--bone-700); }
+    .pixel-glyph span.hi { background: var(--accent); }
+
+    .split-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 640px;
+      text-wrap: balance;
+    }
+    .h2 span { color: var(--bone-700); }
+    .head-note {
+      max-width: 390px;
+      font-size: 15px;
+      color: var(--bone-500);
+      line-height: 1.45;
+    }
+
+    /* Shared-Border Architectural Bento */
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--carbon-400);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--carbon-950);
+    }
+    .bento-cell {
+      padding: 36px 30px;
+      border-right: 1px solid var(--carbon-400);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 230px;
+      transition: background 0.25s;
+    }
+    .bento-cell:last-child { border-right: none; }
+    .bento-cell:hover { background: var(--carbon-800); }
+    .metric-big {
+      font-size: clamp(2.1rem, 3.5vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 14px;
+      color: #f87171;
+    }
+    .metric-big.neutral { color: var(--bone-50); }
+    .bento-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--bone-50);
+      margin-bottom: 8px;
+    }
+    .bento-text {
+      font-size: 14px;
+      color: var(--bone-700);
+      line-height: 1.45;
+    }
+
+    /* Solution Split Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border: 1px solid var(--carbon-400);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--carbon-950);
+    }
+    .showcase-photo {
+      position: relative;
+      min-height: 440px;
+      overflow: hidden;
+      border-right: 1px solid var(--carbon-400);
+    }
+    .showcase-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .showcase-photo:hover img { transform: scale(1.03); }
+    .showcase-photo-cap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(3,3,4,0.9) 0%, rgba(3,3,4,0.15) 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+    }
+    .showcase-photo-cap h3 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .showcase-photo-cap p {
+      font-size: 14.5px;
+      color: var(--bone-500);
+      max-width: 480px;
+    }
+
+    .metric-stack {
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-tile {
+      flex: 1;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .metric-tile.sage { background: var(--sage-700); border-bottom: 1px solid var(--carbon-400); }
+    .metric-tile.mist { background: var(--mist-700); }
+    .tile-kicker { font-size: 12px; text-transform: uppercase; color: rgba(248,251,253,0.75); }
+    .tile-val {
+      font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 14px 0 8px;
+    }
+    .tile-sub { font-size: 14px; color: rgba(248,251,253,0.85); }
+
+    /* Interactive 3-Tab Switcher */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--carbon-400);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+      background: var(--carbon-800);
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-right: 1px solid var(--carbon-400);
+      padding: 22px 24px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      color: var(--bone-800);
+      transition: background 0.2s, color 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active {
+      background: var(--carbon-700);
+      color: var(--bone-50);
+    }
+    .tab-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      animation: tab-progress 5s linear forwards;
+    }
+    @keyframes tab-progress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .tab-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .tab-desc { font-size: 13px; color: var(--bone-700); line-height: 1.4; }
+
+    /* Applications Rows */
+    .divider { border-top: 1px solid var(--carbon-400); }
+    .app-list { border-top: 1px solid var(--carbon-400); }
+    .app-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 1.2fr;
+      gap: 24px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--carbon-400);
+      align-items: baseline;
+    }
+    .app-cat { font-size: 12px; color: var(--bone-700); text-transform: uppercase; }
+    .app-name { font-size: 17px; font-weight: 500; color: var(--bone-50); }
+    .app-note { font-size: 14.5px; color: var(--bone-500); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--carbon-400);
+      background: var(--carbon-950);
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 64px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .footer-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      max-width: 520px;
+      line-height: 1.15;
+    }
+    .footer-right {
+      text-align: right;
+      font-size: 14px;
+      color: var(--bone-700);
+    }
+    .footer-right a {
+      color: var(--bone-50);
+      border-bottom: 1px solid var(--carbon-300);
+      padding-bottom: 2px;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .bento-3, .showcase-grid, .tab-bar, .app-row { grid-template-columns: 1fr; }
+      .bento-cell, .showcase-photo, .tab-btn { border-right: none; border-bottom: 1px solid var(--carbon-400); }
+      .nav-links { display: none; }
+      .footer-right { text-align: left; }
+      .wrap { padding: 64px 20px; }
+      .hero { padding: 110px 20px 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#" class="wordmark">
+          <span class="wordmark-bar"></span>
+          Pelagic
+          <span class="wordmark-bar"></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#reality">The Reality</a>
+          <a href="#shift">The Shift</a>
+          <a href="#applications">Applications</a>
+          <a href="#stage">Stage</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <a href="#contact" class="btn btn-primary">Book a pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-content">
+      <div>
+        <h1 class="hero-title">
+          <span class="hi-red">$80,000 a day.</span> 200 meters of cable. <strong>Humans still trapped at sea.</strong>
+        </h1>
+        <p class="hero-sub">
+          Over 10 Baltic subsea cables and pipelines have been severed or dragged since 2022, yet Europe still puts crews in small boats just to operate unmanned underwater drones.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a href="#reality" class="btn btn-primary">See why it's broken</a>
+        <a href="#shift" class="btn btn-secondary">How Pelagic works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE REALITY -->
+  <section id="reality" class="wrap reveal">
+    <div class="eyebrow mono">
+      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
+      THE REALITY ON THE WATER
+    </div>
+    <div class="split-head">
+      <h2 class="h2">The robot goes underwater. <span>The worker is left holding the line.</span></h2>
+      <p class="head-note">
+        Subsea vehicles solved the dive, but nobody solved the surface. Operators are still tethered to rough swells, high vessel bills, and untrusted hardware.
+      </p>
+    </div>
+
+    <div class="bento-3">
+      <div class="bento-cell">
+        <div class="metric-big mono" data-count="80" data-prefix="$" data-suffix="k/d">$80k/d</div>
+        <div>
+          <div class="bento-title">Support vessel burn</div>
+          <div class="bento-text">Offshore wind and subsea campaigns routinely burn $40k–$80k/day ($300k+/day for dive ships) just to keep a boat idling above the drone.</div>
+        </div>
+      </div>
+      <div class="bento-cell">
+        <div class="metric-big mono" data-count="200" data-suffix=" m">200 m</div>
+        <div>
+          <div class="bento-title">Zero safe standoff</div>
+          <div class="bento-text">Short data tethers force sailors and technicians into small boats over minefields, 3-meter waves, and busy shipping lanes.</div>
+        </div>
+      </div>
+      <div class="bento-cell">
+        <div class="metric-big mono" data-count="10" data-suffix="+">10+</div>
+        <div>
+          <div class="bento-title">Blind seabed arteries</div>
+          <div class="bento-text">Critical Baltic power and internet cables remain exposed to anchor-drag sabotage with no portable, sovereign European watch.</div>
+        </div>
+      </div>
+    </div>
+    <p class="mono" style="margin-top: 14px; font-size: 11.5px; color: var(--bone-800);">
+      Sources: Baltic subsea infrastructure incident tallies (2022–2026: C-Lion1, BCS East-West, Estlink 2, Balticconnector); offshore wind ROV vessel standby &amp; DSV day-rate benchmarks ($40k–$80k/day standby; $300k+/day DSV).
+    </p>
+  </section>
+
+  <!-- THE SHIFT -->
+  <section id="shift" class="wrap divider reveal" style="padding-top: 88px;">
+    <div class="eyebrow mono">
+      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
+      THE SHIFT
+    </div>
+    <div class="split-head">
+      <h2 class="h2">Leave the buoy at sea. <span>Bring the crew home.</span></h2>
+      <p class="head-note">
+        Portable surface relay hardware + shore command software. Compatible with standard commercial ROVs and seabed sensors, sold as hardware + annual fleet license.
+      </p>
+    </div>
+
+    <div class="bento-3" style="margin-bottom: 20px; min-height: auto;">
+      <div class="bento-cell" style="min-height: auto; padding: 20px 24px;">
+        <div class="mono" style="font-size: 11px; color: var(--bone-700); margin-bottom: 4px;">SUBSEA</div>
+        <div class="bento-title" style="margin-bottom: 0;">Standard ROV or Seabed Sensor</div>
+      </div>
+      <div class="bento-cell" style="min-height: auto; padding: 20px 24px;">
+        <div class="mono" style="font-size: 11px; color: #f87171; margin-bottom: 4px;">SURFACE BRIDGE</div>
+        <div class="bento-title" style="margin-bottom: 0;">Pelagic Sovereign Relay Node</div>
+      </div>
+      <div class="bento-cell" style="min-height: auto; padding: 20px 24px;">
+        <div class="mono" style="font-size: 11px; color: #86efac; margin-bottom: 4px;">ONSHORE</div>
+        <div class="bento-title" style="margin-bottom: 0;">Remote Command &amp; Tactical Map</div>
+      </div>
+    </div>
+
+    <div class="showcase-grid" style="border-radius: 8px 8px 0 0;">
+      <div class="showcase-photo">
+        <img src="images/solution.jpg" alt="Autonomous Pelagic buoy floating at twilight in the Baltic Sea" />
+        <div class="showcase-photo-cap">
+          <h3 id="tab-headline">Command from shore, 10+ km away</h3>
+          <p id="tab-copy">Operators steer underwater vehicles and monitor live feeds from a safe onshore room instead of an exposed boat in rough swells.</p>
+        </div>
+      </div>
+      <div class="metric-stack">
+        <div class="metric-tile sage">
+          <div class="tile-kicker mono">CREW EXPOSURE</div>
+          <div>
+            <div class="tile-val">0 Crew</div>
+            <div class="tile-sub">Required on the water during routine subsea patrols and inspections.</div>
+          </div>
+        </div>
+        <div class="metric-tile mist">
+          <div class="tile-kicker mono">VESSEL OVERHEAD</div>
+          <div>
+            <div class="tile-val">0 Boats</div>
+            <div class="tile-sub">Eliminates continuous $40k–$80k/day standby vessel charters for persistent harbor &amp; resident turbine watch.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="setTab(0, this)">
+        <div class="tab-title">Stand-off command</div>
+        <div class="tab-desc">Resilient multi-path relay keeps control alive even in contested waters.</div>
+      </button>
+      <button class="tab-btn" onclick="setTab(1, this)">
+        <div class="tab-title">Continuous seabed watch</div>
+        <div class="tab-desc">24/7 underwater acoustic monitoring alerts command before cables snap.</div>
+      </button>
+      <button class="tab-btn" onclick="setTab(2, this)">
+        <div class="tab-title">Zero-China sovereignty</div>
+        <div class="tab-desc">Clean European architecture with hardware-level tamper protection.</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section id="applications" class="wrap divider reveal">
+    <div class="eyebrow mono">
+      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
+      DUAL-USE DEPLOYMENT
+    </div>
+    <div class="split-head" style="margin-bottom: 32px;">
+      <h2 class="h2">Built for Baltic defense. <span>Ready for offshore energy.</span></h2>
+    </div>
+
+    <div class="app-list">
+      <div class="app-row">
+        <div class="app-cat mono" style="color: #86efac;">2027 BEACHHEAD · PORTS</div>
+        <div class="app-name">Harbor Perimeter &amp; Hull Sweeps</div>
+        <div class="app-note">First commercial wedge: persistent underwater monitoring in busy ports with encrypted feeds straight to port command.</div>
+      </div>
+      <div class="app-row">
+        <div class="app-cat mono" style="color: #86efac;">2027 BEACHHEAD · WIND</div>
+        <div class="app-name">Offshore Wind Inspection Contractors</div>
+        <div class="app-note">Enables onshore engineers to run resident underwater monopile checks, slashing continuous $40k–$80k/day vessel standby costs.</div>
+      </div>
+      <div class="app-row">
+        <div class="app-cat mono">EXPANSION · DEFENSE</div>
+        <div class="app-name">Subsea Cable &amp; Pipeline Protection</div>
+        <div class="app-note">Early-warning watch against Baltic anchor-drag sabotage and rapid remote drone verification without risking naval crews.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY INCUMBENTS FAIL -->
+  <section class="wrap divider reveal">
+    <div class="eyebrow mono">
+      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
+      WHY EXISTING OPTIONS FAIL
+    </div>
+    <div class="split-head" style="margin-bottom: 32px;">
+      <h2 class="h2">The missing middle <span>in maritime autonomy.</span></h2>
+    </div>
+    <div class="app-list">
+      <div class="app-row">
+        <div class="app-cat mono">CREWED BOATS</div>
+        <div class="app-name">$40k–$80k / day</div>
+        <div class="app-note">High vessel burn and crews exposed to rough swells, shipping lanes, and minefields.</div>
+      </div>
+      <div class="app-row">
+        <div class="app-cat mono">UNMANNED SHIPS</div>
+        <div class="app-name">€1M+ CapEx</div>
+        <div class="app-note">Enterprise robotic vessels are too expensive and heavy for rapid, distributed harbor or turbine watch.</div>
+      </div>
+      <div class="app-row">
+        <div class="app-cat mono">CHINESE MICRO-ROVS</div>
+        <div class="app-name">Banned in EU / NATO</div>
+        <div class="app-note">Low-cost foreign hardware fails security audits across European ports, energy grids, and naval infrastructure.</div>
+      </div>
+      <div class="app-row" style="background: var(--carbon-800); padding-left: 16px; padding-right: 16px;">
+        <div class="app-cat mono" style="color: #f87171;">PELAGIC</div>
+        <div class="app-name">Portable &amp; Sovereign</div>
+        <div class="app-note" style="color: var(--bone-50);">Man-portable, Zero-China surface relay + acoustic sentinel operated safely from shore.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRENT STAGE & FUNDING -->
+  <section id="stage" class="wrap divider reveal">
+    <div class="eyebrow mono">
+      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
+      CURRENT STAGE &amp; BACKING
+    </div>
+    <div class="split-head">
+      <h2 class="h2">TRL 3 in Germany. <span>Opening pre-seed &amp; pilot partnerships.</span></h2>
+      <p class="head-note">
+        We are building fast and lean in Germany, moving from benchtop validation to supervised harbor and offshore trials in 2027.
+      </p>
+    </div>
+
+    <div class="bento-3">
+      <div class="bento-cell">
+        <div class="metric-big neutral mono">TRL 3</div>
+        <div>
+          <div class="bento-title">Active Prototype Stage</div>
+          <div class="bento-text">Core sovereign relay architecture, acoustic anomaly detection, and multi-link failover in active validation.</div>
+        </div>
+      </div>
+      <div class="bento-cell">
+        <div class="metric-big neutral mono">Pre-Seed</div>
+        <div>
+          <div class="bento-title">Raising Initial Capital</div>
+          <div class="bento-text">Open to dual-use defense/climate angel investors, pre-seed funds, and German non-dilutive research grants.</div>
+        </div>
+      </div>
+      <div class="bento-cell">
+        <div class="metric-big neutral mono">Q2 2027</div>
+        <div>
+          <div class="bento-title">Seeking First PoC Partners</div>
+          <div class="bento-text">Partnering with European UUV/ROV builders, port authorities, and offshore wind operators for initial water trials.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <div class="eyebrow mono">
+          <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
+          FOUNDER &amp; CONTACT
+        </div>
+        <div class="footer-title">Bringing offshore crews home while securing Europe’s seabed.</div>
+        <p style="margin-top: 14px; font-size: 14px; color: var(--bone-500); max-width: 520px;">
+          Founded by <strong style="color: var(--bone-50); font-weight: 500;">Raihan Soniwala</strong> · Embedded Systems &amp; Maritime Autonomy · Germany (Q1 2027). Live benchtop demo &amp; technical brief available on request.
+        </p>
+      </div>
+      <div class="footer-right">
+        <div>Germany · Maritime Autonomy &amp; Seabed Security</div>
+        <div style="margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+          <a href="mailto:raihansoniwala@gmail.com" class="btn btn-primary">Email Founder</a>
+          <a href="https://www.linkedin.com/in/raihan-edin/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+          <button type="button" class="btn btn-secondary mono" onclick="copyEmail(this)">Copy: raihansoniwala@gmail.com</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('raihansoniwala@gmail.com');
+      const old = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = old; }, 2000);
+    }
+
+    const tabs = [
+      {
+        title: "Command from shore, 10+ km away",
+        copy: "Operators steer underwater vehicles and monitor live feeds from a safe onshore room instead of an exposed boat in rough swells."
+      },
+      {
+        title: "Detect anchor-drag sabotage early",
+        copy: "Continuous underwater acoustic watch flags suspicious vessels and seabed disturbances in real time, before critical links are severed."
+      },
+      {
+        title: "Sovereign by design, tamper-safe",
+        copy: "Engineered for European defense and critical infrastructure with zero untrusted foreign technology and instant physical key protection."
+      }
+    ];
+
+    let activeTab = 0;
+    let tabTimer = null;
+
+    function setTab(idx, btn) {
+      activeTab = idx;
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach(b => {
+        b.classList.remove('active');
+        void b.offsetWidth;
+      });
+      (btn || btns[idx]).classList.add('active');
+      document.getElementById('tab-headline').textContent = tabs[idx].title;
+      document.getElementById('tab-copy').textContent = tabs[idx].copy;
+      clearInterval(tabTimer);
+      tabTimer = setInterval(() => setTab((activeTab + 1) % tabs.length), 5000);
+    }
+    tabTimer = setInterval(() => setTab((activeTab + 1) % tabs.length), 5000);
+
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, t = 0;
+    function resize() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    function drawWaves() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.strokeStyle = i === 0 ? 'rgba(239, 68, 68, 0.28)' : 'rgba(222, 226, 232, 0.10)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= w; x += 18) {
+          const y = h * (0.58 + i * 0.08) + Math.sin(x * 0.006 + t + i * 1.4) * (16 + i * 6);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      t += 0.015;
+      requestAnimationFrame(drawWaves);
+    }
+    drawWaves();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('[data-count]').forEach(el => {
+            if (el.dataset.done) return;
+            el.dataset.done = '1';
+            const target = parseInt(el.dataset.count, 10);
+            const prefix = el.dataset.prefix || '';
+            const suffix = el.dataset.suffix || '';
+            let cur = 0;
+            const step = Math.max(1, Math.ceil(target / 26));
+            const timer = setInterval(() => {
+              cur = Math.min(target, cur + step);
+              el.textContent = prefix + cur + suffix;
+              if (cur >= target) clearInterval(timer);
+            }, 26);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
