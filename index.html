@@ -320,7 +320,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
     }
     .showcase-photo:hover img { transform: scale(1.03); }
     .showcase-photo-cap {
@@ -592,7 +592,7 @@
 
     <div class="showcase-grid" style="border-radius: 8px 8px 0 0;">
       <div class="showcase-photo">
-        <img src="images/solution.jpg" alt="Autonomous Pelagic buoy floating at twilight in the Baltic Sea" />
+        <img id="tab-img" src="images/solution.jpg" alt="Autonomous Pelagic buoy floating at twilight in the Baltic Sea" />
         <div class="showcase-photo-cap">
           <h3 id="tab-headline">Command from shore, 10+ km away</h3>
           <p id="tab-copy">Operators steer underwater vehicles and monitor live feeds from a safe onshore room instead of an exposed boat in rough swells.</p>
@@ -771,19 +771,27 @@
     const tabs = [
       {
         title: "Encrypted command from shore, 10+ km away",
-        copy: "Operators steer underwater vehicles and monitor encrypted live feeds from a safe onshore room instead of an exposed boat in rough swells."
+        copy: "Operators steer underwater vehicles and monitor encrypted live feeds from a safe onshore room instead of an exposed boat in rough swells.",
+        img: "images/solution.jpg",
+        alt: "Autonomous Pelagic buoy floating at twilight in the Baltic Sea"
       },
       {
         title: "Chain multiple buoys to extend sea coverage",
-        copy: "Drop multiple Pelagic nodes across coastal or offshore corridors to form a self-healing encrypted mesh, extending range without satellites."
+        copy: "Drop multiple Pelagic nodes across coastal or offshore corridors to form a self-healing encrypted mesh, extending range without satellites.",
+        img: "images/mesh.jpg",
+        alt: "Multiple autonomous Pelagic relay units forming a maritime mesh across Baltic swells"
       },
       {
         title: "Automatic key-erase on physical tampering",
-        copy: "If an enclosure is opened or tampered with at sea, Pelagic automatically zeroizes all encryption keys in milliseconds to protect mission data."
+        copy: "If an enclosure is opened or tampered with at sea, Pelagic automatically zeroizes all encryption keys in milliseconds to protect mission data.",
+        img: "images/tamper.jpg",
+        alt: "Rugged waterproof maritime enclosure with red tamper-detection LED glowing inside"
       },
       {
         title: "Detect anchor-drag sabotage early",
-        copy: "Continuous underwater acoustic watch flags suspicious vessels and seabed disturbances in real time, before critical links are severed."
+        copy: "Continuous underwater acoustic watch flags suspicious vessels and seabed disturbances in real time, before critical links are severed.",
+        img: "images/acoustic.jpg",
+        alt: "Underwater acoustic sensor pod suspended below a floating buoy in Baltic waters"
       }
     ];
 
@@ -800,6 +808,13 @@
       (btn || btns[idx]).classList.add('active');
       document.getElementById('tab-headline').textContent = tabs[idx].title;
       document.getElementById('tab-copy').textContent = tabs[idx].copy;
+      const imgEl = document.getElementById('tab-img');
+      imgEl.style.opacity = '0.35';
+      setTimeout(() => {
+        imgEl.src = tabs[idx].img;
+        imgEl.alt = tabs[idx].alt;
+        imgEl.style.opacity = '1';
+      }, 150);
       clearInterval(tabTimer);
       tabTimer = setInterval(() => setTab((activeTab + 1) % tabs.length), 5000);
     }
