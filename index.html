@@ -1,63 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pelagic | Autonomous Maritime Relay &amp; Submerged Docking</title>
+  <title>Pelagic | Sovereign Maritime Relay &amp; Submerged Docking</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg-0: #030508;
-      --bg-1: #070b10;
-      --bg-2: #0c121a;
-      --line: rgba(148, 163, 184, 0.16);
-      --line-hi: rgba(148, 163, 184, 0.34);
-      --text-0: #f8fafc;
-      --text-1: #cbd5e1;
+      --bg: #060911;
+      --bg-grad: radial-gradient(circle at 60% 25%, #0d1b33 0%, #060911 65%);
+      --card: rgba(14, 20, 32, 0.84);
+      --card-solid: #0e1420;
+      --card-2: #131c2e;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(148, 163, 184, 0.30);
+      --text: #f8fafc;
       --text-2: #94a3b8;
       --text-3: #64748b;
-      --accent: #ef4444;
-      --cyan: #38bdf8;
+      --cobalt: #2563eb;
+      --cobalt-hi: #3b82f6;
+      --sky: #7dd3fc;
+      --chip-bg: rgba(15, 31, 61, 0.9);
+      --chip-text: #93c5fd;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --emerald: #10b981;
       --violet: #a78bfa;
-      --emerald: #34d399;
-      --amber: #facc15;
+      --nav-bg: rgba(6, 9, 17, 0.72);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-grad: radial-gradient(circle at 60% 25%, #e2ecf9 0%, #f4f7fb 65%);
+      --card: rgba(255, 255, 255, 0.9);
+      --card-solid: #ffffff;
+      --card-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hi: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #64748b;
+      --sky: #2563eb;
+      --chip-bg: #eff6ff;
+      --chip-text: #2563eb;
+      --nav-bg: rgba(244, 247, 251, 0.82);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg-0); }
+    html { scroll-behavior: smooth; background: var(--bg); }
     body {
-      background: var(--bg-0);
-      color: var(--text-0);
-      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
       overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
     }
     .mono { font-family: 'Geist Mono', monospace; font-variant-numeric: tabular-nums; }
     a { color: inherit; text-decoration: none; }
 
-    /* Subtle architectural grid background */
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    /* Fixed Glass Navigation */
+    /* Fixed 68px Header */
     .nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: 70px;
-      background: rgba(3, 5, 8, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-      z-index: 60;
+      height: 68px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 80;
       display: flex;
       align-items: center;
     }
@@ -65,902 +81,833 @@
       width: 100%;
       max-width: 1360px;
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .nav-left { display: flex; align-items: center; gap: 40px; }
     .wordmark {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 600;
-      font-size: 16px;
+      font-weight: 700;
+      font-size: 16.5px;
       letter-spacing: -0.02em;
     }
-    .wordmark-bar { width: 2px; height: 15px; background: var(--accent); display: inline-block; }
-    .nav-links { display: flex; gap: 26px; font-size: 13.5px; color: var(--text-2); }
-    .nav-links a { transition: color 0.18s; }
-    .nav-links a:hover { color: var(--text-0); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 0 20px;
-      border-radius: 8px;
+    .logo-mesh {
+      width: 22px; height: 22px;
+      display: grid; place-items: center;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
       font-size: 13.5px;
       font-weight: 500;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      font-family: inherit;
-    }
-    .btn-primary {
-      background: var(--text-0);
-      color: var(--bg-0);
-      box-shadow: 0 0 24px rgba(248, 250, 252, 0.14);
-    }
-    .btn-primary:hover { transform: translateY(-1px); background: #ffffff; box-shadow: 0 0 32px rgba(56, 189, 248, 0.25); }
-    .btn-secondary {
-      background: rgba(12, 18, 26, 0.8);
-      border-color: var(--line-hi);
-      color: var(--text-1);
-    }
-    .btn-secondary:hover { background: var(--bg-2); border-color: var(--text-2); color: var(--text-0); }
-
-    /* HERO with Parallax Depth */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 120px 32px 54px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-    .hero-bg {
-      position: absolute;
-      inset: -4%;
-      background: url('images/problem.jpg') center/cover no-repeat;
-      filter: brightness(0.42) contrast(1.12) saturate(0.85);
-      transform: scale(1.06);
-      will-change: transform;
-      transition: transform 0.15s ease-out;
-    }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 75% 28%, rgba(56, 189, 248, 0.12), transparent 52%),
-        linear-gradient(0deg, var(--bg-0) 0%, rgba(3,5,8,0.82) 34%, rgba(3,5,8,0.35) 68%, rgba(3,5,8,0.7) 100%);
-    }
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.5;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1296px;
-      margin: 0 auto;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(12, 18, 26, 0.78);
-      border: 1px solid var(--line-hi);
-      backdrop-filter: blur(10px);
-      font-size: 11.5px;
-      color: var(--cyan);
-      margin-bottom: 22px;
-      letter-spacing: 0.04em;
-    }
-    .pulse-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-    .hero-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 36px;
-      flex-wrap: wrap;
-    }
-    .hero-title {
-      font-size: clamp(2.6rem, 5.4vw, 4.7rem);
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1.01;
-      max-width: 820px;
-      text-wrap: balance;
-    }
-    .hero-title .hi-red { color: #f87171; }
-    .hero-title strong { font-weight: 500; color: var(--text-1); }
-    .hero-sub {
-      margin-top: 20px;
-      font-size: clamp(1rem, 1.35vw, 1.14rem);
       color: var(--text-2);
-      max-width: 650px;
     }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .hero-ticker {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+    .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .theme-btn {
+      width: 38px; height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi);
+      background: var(--card);
+      color: var(--text);
+      display: grid; place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.2s;
     }
-    .tick-k { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
-    .tick-v { font-size: 16px; color: var(--text-0); margin-top: 4px; }
-
-    /* Shared Section Layout */
-    .wrap {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 104px 32px;
-    }
-    .divider { border-top: 1px solid var(--line); }
-    .eyebrow {
+    .theme-btn:hover { border-color: var(--cobalt-hi); }
+    .cta-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11.5px;
-      font-weight: 500;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 16px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.42);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-pill:hover { transform: translateY(-1px); box-shadow: 0 0 34px rgba(59, 130, 246, 0.65); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--sky); }
+
+    /* Right-Edge Vertical Step Progress Rail (spyvert.com signature) */
+    .step-rail {
+      position: fixed;
+      right: 26px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rail-count {
+      font-size: 11px;
+      color: var(--text-2);
       letter-spacing: 0.06em;
     }
-    .pixel-glyph { width: 8px; height: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
-    .pixel-glyph span { background: var(--text-3); }
-    .pixel-glyph span.hi { background: var(--accent); }
-
-    .split-head {
+    .rail-arrow {
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      display: grid; place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .rail-arrow:hover { border-color: var(--sky); }
+    .rail-dots {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 10px 7px;
+      border-radius: 999px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      margin-bottom: 48px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
     }
-    .h2 {
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.07;
-      max-width: 680px;
-      text-wrap: balance;
+    .rail-dot {
+      width: 6px; height: 6px;
+      border-radius: 999px;
+      background: var(--text-3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0;
     }
-    .h2 span { color: var(--text-2); }
-    .head-note { max-width: 420px; font-size: 15px; color: var(--text-2); }
-
-    /* 3D INTERACTIVE PARALLAX BUOY + DOCK EXPLORER */
-    .explorer-section {
+    .rail-dot.active {
+      height: 20px;
+      background: var(--cobalt-hi);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.75);
+    }
+    .rail-next-wrap {
       position: relative;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.08), transparent 60%), var(--bg-0);
+      display: flex;
+      align-items: center;
     }
-    .explorer-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-1);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    .rail-next-btn {
+      width: 38px; height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      display: grid; place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(37, 99, 235, 0.55);
+      font-size: 14px;
     }
-    .three-wrap {
-      position: relative;
-      min-height: 560px;
-      background: linear-gradient(180deg, #07131f 0%, #061826 38%, #030910 100%);
-      border-right: 1px solid var(--line);
-      overflow: hidden;
-      cursor: grab;
-    }
-    .three-wrap:active { cursor: grabbing; }
-    #buoy-3d-canvas { width: 100%; height: 100%; display: block; }
-    .three-hud-top {
+    .rail-next-pill {
       position: absolute;
-      top: 18px; left: 20px; right: 20px;
-      display: flex;
+      right: 48px;
+      white-space: nowrap;
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      backdrop-filter: blur(12px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      pointer-events: none;
+    }
+    .rail-next-pill strong { color: var(--text); font-weight: 600; }
+
+    /* Mobile Bottom Stepper */
+    .mobile-rail {
+      display: none;
+      position: fixed;
+      bottom: 16px; left: 16px; right: 16px;
+      z-index: 70;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
-      gap: 12px;
-      flex-wrap: wrap;
     }
-    .hud-chip {
-      background: rgba(3, 5, 8, 0.72);
-      border: 1px solid var(--line-hi);
+    .mobile-pill {
+      pointer-events: auto;
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      backdrop-filter: blur(12px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .mobile-btns { pointer-events: auto; display: flex; gap: 8px; }
+
+    /* Persistent 3D Canvas for Act 1 (Chapters 01-05) */
+    #scene-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 65% 32%, #0c213d 0%, #050a14 68%);
+      transition: opacity 0.5s ease;
+    }
+    #scene-canvas { width: 100%; height: 100%; display: block; }
+    .scene-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 72% 48%, transparent 18%, rgba(6, 9, 17, 0.84) 76%);
+      pointer-events: none;
+    }
+    [data-theme="light"] .scene-vignette {
+      background: radial-gradient(circle at 72% 48%, rgba(244, 247, 251, 0.1) 20%, rgba(244, 247, 251, 0.78) 78%);
+    }
+
+    /* 3D-Projected Hotspot Pins with Leader Lines */
+    #hotspot-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .pin-3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .pin-3d.show { opacity: 1; }
+    .pin-dot {
+      width: 14px; height: 14px;
+      border-radius: 999px;
+      background: var(--cobalt-hi);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.9);
+      flex-shrink: 0;
+    }
+    .pin-dot.dim { background: var(--text-3); box-shadow: none; opacity: 0.55; }
+    .pin-line { width: 28px; height: 1px; background: rgba(125, 211, 252, 0.55); }
+    .pin-label {
+      background: rgba(6, 9, 17, 0.84);
+      border: 1px solid rgba(125, 211, 252, 0.35);
       backdrop-filter: blur(10px);
       padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 11px;
-      color: var(--text-1);
-    }
-    .three-hud-bottom {
-      position: absolute;
-      bottom: 18px; left: 20px; right: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      pointer-events: none;
-      gap: 12px;
-    }
-    .depth-indicator {
-      background: rgba(3, 5, 8, 0.8);
-      border: 1px solid var(--line-hi);
-      backdrop-filter: blur(10px);
-      padding: 10px 14px;
       border-radius: 8px;
-      font-size: 12px;
-      color: var(--cyan);
+      font-size: 11.5px;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .pin-label span { color: var(--sky); display: block; font-size: 10px; }
+
+    /* Story Chapters */
+    main { position: relative; z-index: 15; }
+    .chapter {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 96px 28px;
+      position: relative;
+    }
+    .chapter-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
     }
 
-    .hotspot-panel {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-1);
+    /* Act 1 Floating Glass Cards */
+    .story-card {
+      max-width: 490px;
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
-    .hotspot-btn {
-      flex: 1;
-      text-align: left;
-      background: none;
+    .story-card.right { margin-left: auto; }
+    .story-card.hero-card {
+      max-width: 610px;
+      background: transparent;
       border: none;
-      border-bottom: 1px solid var(--line);
-      padding: 24px 26px;
-      cursor: pointer;
-      color: var(--text-2);
-      transition: background 0.2s, color 0.2s;
-      font-family: inherit;
-      position: relative;
+      backdrop-filter: none;
+      box-shadow: none;
+      padding: 0;
     }
-    .hotspot-btn:last-child { border-bottom: none; }
-    .hotspot-btn:hover { background: rgba(255, 255, 255, 0.02); color: var(--text-0); }
-    .hotspot-btn.active {
-      background: rgba(56, 189, 248, 0.06);
-      color: var(--text-0);
-    }
-    .hotspot-btn.active::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--cyan);
-    }
-    .hs-kicker { font-size: 11px; color: var(--cyan); margin-bottom: 6px; letter-spacing: 0.05em; }
-    .hs-title { font-size: 16.5px; font-weight: 500; color: var(--text-0); margin-bottom: 6px; }
-    .hs-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.45; }
 
-    /* Bento Grids */
-    .bento-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--bg-1);
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sky);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .bento-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      overflow: hidden;
-      background: var(--bg-1);
-    }
-    .bento-cell {
-      padding: 34px 28px;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 220px;
-      transition: background 0.25s;
-    }
-    .bento-cell:last-child { border-right: none; }
-    .bento-cell:hover { background: var(--bg-2); }
-    .metric-big {
-      font-size: clamp(2rem, 3.3vw, 2.9rem);
-      font-weight: 500;
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.15rem);
+      font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1;
+      line-height: 1.04;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
       margin-bottom: 14px;
-      color: #f87171;
     }
-    .metric-big.neutral { color: var(--text-0); }
-    .bento-title { font-size: 16px; font-weight: 500; color: var(--text-0); margin-bottom: 8px; }
-    .bento-text { font-size: 13.8px; color: var(--text-2); line-height: 1.48; }
+    .hi-sky { color: var(--sky); }
+    .lead { font-size: 16px; color: var(--text-2); line-height: 1.6; }
 
-    /* Media Showcase */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      border: 1px solid var(--line);
-      border-radius: 10px 10px 0 0;
-      overflow: hidden;
-      background: var(--bg-1);
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: var(--chip-text);
+      font-size: 12px;
+      font-weight: 500;
     }
-    .showcase-photo {
+
+    /* Act 2 Modular Dark/Light UI Sections */
+    .act2-section {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
       position: relative;
-      min-height: 460px;
       overflow: hidden;
-      border-right: 1px solid var(--line);
     }
-    .showcase-photo img {
+    .bg-motif {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .center-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    /* Bento & Telemetry Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .ui-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-num {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .stat-num.sky { color: var(--sky); }
+
+    /* Acoustic Waveform Visualizer (spyvert.com Ch 13 style) */
+    .wave-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+    }
+    .wave-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 22px; flex-wrap: wrap; gap: 12px;
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--emerald); font-size: 12px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .wave-bars {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      padding: 14px 0;
+    }
+    .w-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--sky), var(--cobalt));
+      opacity: 0.72;
+      transition: height 0.25s ease;
+    }
+    .w-tag {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .w-tag.red { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .w-tag.amber { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
+
+    /* Real Hardware Photos with AI Detection Bounding Boxes */
+    .photo-box {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 360px;
+      background: var(--card-solid);
+    }
+    .photo-box img {
       width: 100%; height: 100%;
       object-fit: cover; display: block;
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      transition: transform 0.6s ease;
     }
-    .showcase-photo:hover img { transform: scale(1.03); }
-    .showcase-photo-cap {
-      position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(3,5,8,0.92) 0%, rgba(3,5,8,0.18) 55%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 32px;
+    .photo-box:hover img { transform: scale(1.03); }
+    .ai-bracket {
+      position: absolute;
+      border: 1.5px solid var(--sky);
+      border-radius: 6px;
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.28);
+      pointer-events: none;
     }
-    .showcase-photo-cap h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .showcase-photo-cap p { font-size: 14.5px; color: var(--text-1); max-width: 500px; }
-
-    .metric-stack { display: flex; flex-direction: column; }
-    .metric-tile { flex: 1; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
-    .metric-tile.sage { background: linear-gradient(135deg, #102a27, #1a3f39); border-bottom: 1px solid var(--line); }
-    .metric-tile.mist { background: linear-gradient(135deg, #102234, #1b3650); }
-    .tile-kicker { font-size: 11.5px; text-transform: uppercase; color: rgba(248,250,252,0.72); letter-spacing: 0.05em; }
-    .tile-val { font-size: clamp(2.1rem, 3.5vw, 3.1rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin: 14px 0 8px; }
-    .tile-sub { font-size: 13.8px; color: rgba(248,250,252,0.84); }
-
-    .tab-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      overflow: hidden;
-      background: var(--bg-2);
+    .telemetry-pill {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: rgba(6, 9, 17, 0.82);
+      border: 1px solid var(--border-hi);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #f8fafc;
     }
-    .tab-btn {
-      background: none; border: none;
-      border-right: 1px solid var(--line);
-      padding: 22px 24px;
-      text-align: left; cursor: pointer;
-      position: relative; color: var(--text-3);
-      transition: background 0.2s, color 0.2s;
-      font-family: inherit;
-    }
-    .tab-btn:last-child { border-right: none; }
-    .tab-btn.active { background: #121b26; color: var(--text-0); }
-    .tab-btn.active::before {
-      content: ''; position: absolute; top: 0; left: 0; height: 2px;
-      background: var(--accent);
-      animation: tab-progress 5.5s linear forwards;
-    }
-    @keyframes tab-progress { from { width: 0%; } to { width: 100%; } }
-    .tab-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; color: inherit; }
-    .tab-desc { font-size: 13px; color: var(--text-2); line-height: 1.4; }
-
-    /* Docking Stage & Endurance Bars */
-    .dock-stage {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 10px 10px 0 0;
-      overflow: hidden;
-    }
-    .dock-stage-head {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 16px; padding: 16px 24px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg-2);
-      flex-wrap: wrap;
-    }
-    .dock-mode-btns { display: flex; gap: 8px; }
-    .dock-mode-btn {
-      background: var(--bg-0); color: var(--text-2);
-      border: 1px solid var(--line);
-      padding: 7px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
-      transition: all 0.18s;
-    }
-    .dock-mode-btn.active { background: var(--text-0); color: var(--bg-0); border-color: var(--text-0); }
-    .dock-viewport { position: relative; height: 450px; background: #030910; overflow: hidden; }
-    #docking-canvas, #docking-photo { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .dock-hud {
-      position: absolute; left: 24px; bottom: 20px; right: 24px;
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
-      pointer-events: none; flex-wrap: wrap;
-    }
-    .dock-phase-pill {
-      background: rgba(3, 5, 8, 0.82);
-      border: 1px solid var(--line-hi);
-      backdrop-filter: blur(10px);
-      padding: 10px 16px; border-radius: 6px; font-size: 12.5px; color: var(--text-1);
+    .photo-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 24px;
+      background: linear-gradient(0deg, rgba(6,9,17,0.94) 0%, transparent 100%);
+      color: #f8fafc;
     }
 
-    /* 7-Site Simulation Endurance Table */
-    .endurance-card {
-      margin-top: 24px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--bg-1);
-      padding: 28px 32px;
-    }
-    .endurance-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px 28px;
-      margin-top: 22px;
-    }
-    .site-row { display: flex; flex-direction: column; gap: 7px; }
+    /* 7-Site Endurance Bars */
+    .site-row { display: flex; flex-direction: column; gap: 6px; }
     .site-top { display: flex; justify-content: space-between; font-size: 13px; }
-    .site-bar-bg { height: 7px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; }
-    .site-bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); border-radius: 999px; }
+    .site-bar-bg { height: 7px; background: rgba(148, 163, 184, 0.16); border-radius: 999px; overflow: hidden; }
+    .site-bar-fill { height: 100%; background: linear-gradient(90deg, var(--cobalt-hi), var(--sky)); border-radius: 999px; }
 
-    /* Rows */
-    .app-list { border-top: 1px solid var(--line); }
-    .app-row {
-      display: grid;
-      grid-template-columns: 230px 1fr 1.25fr;
-      gap: 24px;
-      padding: 26px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: baseline;
+    /* Final CTA Card */
+    .final-card {
+      background: var(--bg-grad);
+      border: 1px solid var(--border-hi);
+      border-radius: 26px;
+      padding: 56px 36px;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
     }
-    .app-cat { font-size: 11.5px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; }
-    .app-name { font-size: 17px; font-weight: 500; color: var(--text-0); }
-    .app-note { font-size: 14.5px; color: var(--text-2); }
 
-    /* Footer */
-    footer { border-top: 1px solid var(--line); background: var(--bg-0); }
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 28px;
+      font-size: 13px;
+      color: var(--text-3);
+      position: relative;
+      z-index: 15;
+    }
     .footer-inner {
-      max-width: 1360px; margin: 0 auto; padding: 68px 32px;
-      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 32px;
+      max-width: 1280px; margin: 0 auto;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
     }
-    .footer-title { font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 500; letter-spacing: -0.025em; max-width: 540px; line-height: 1.15; }
-    .footer-right { text-align: right; font-size: 14px; color: var(--text-2); }
 
-    /* Reveal Animation */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 960px) {
-      .explorer-grid, .bento-3, .bento-4, .showcase-grid, .tab-bar, .app-row, .hero-ticker { grid-template-columns: 1fr; }
-      .three-wrap, .bento-cell, .showcase-photo, .tab-btn { border-right: none; border-bottom: 1px solid var(--line); }
-      .three-wrap { min-height: 400px; }
-      .dock-viewport { height: 320px; }
-      .nav-links { display: none; }
-      .footer-right { text-align: left; }
-      .wrap { padding: 72px 20px; }
-      .hero { padding: 110px 20px 42px; }
+    @media (max-width: 900px) {
+      .nav-links, .step-rail, #hotspot-layer { display: none; }
+      .mobile-rail { display: flex; }
+      .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .chapter { padding: 92px 18px; }
+      .story-card { max-width: 100%; }
     }
   </style>
 </head>
-<body class="grid-bg">
+<body>
 
+  <!-- FIXED HEADER -->
   <header class="nav">
     <div class="nav-inner">
-      <div class="nav-left">
-        <a href="#" class="wordmark">
-          <span class="wordmark-bar"></span>
-          Pelagic
-          <span class="wordmark-bar"></span>
-        </a>
-        <nav class="nav-links">
-          <a href="#explorer">3D Architecture</a>
-          <a href="#reality">The Reality</a>
-          <a href="#shift">The Shift</a>
-          <a href="#docking">Docking &amp; Endurance</a>
-          <a href="#applications">Applications</a>
-          <a href="#stage">Stage</a>
-        </nav>
-      </div>
+      <a href="#ch-01" class="wordmark">
+        <span class="logo-mesh">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L18 10L10 18L2 10L10 2Z" stroke="#3b82f6" stroke-width="1.6"/>
+            <circle cx="10" cy="2" r="2" fill="#7dd3fc"/>
+            <circle cx="18" cy="10" r="2" fill="#3b82f6"/>
+            <circle cx="10" cy="18" r="2" fill="#7dd3fc"/>
+            <circle cx="2" cy="10" r="2" fill="#3b82f6"/>
+          </svg>
+        </span>
+        Pelagic
+      </a>
+      <nav class="nav-links">
+        <a href="#ch-02">The Buoy</a>
+        <a href="#ch-03">Sea Mesh</a>
+        <a href="#ch-04">Underwater Dock</a>
+        <a href="#ch-07">Acoustic Watch</a>
+        <a href="#ch-09">356-Day Endurance</a>
+      </nav>
       <div class="nav-right">
-        <a href="#contact" class="btn btn-primary">Book a pilot</a>
+        <button type="button" class="theme-btn" id="theme-toggle" title="Toggle Light/Dark theme">☀</button>
+        <a href="#ch-10" class="cta-pill">Book a pilot →</a>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" id="hero-parallax"></div>
-    <canvas id="hero-canvas"></canvas>
-    <div class="hero-scrim"></div>
-
-    <div class="hero-content">
-      <div class="hero-badge mono">
-        <span class="pulse-dot"></span>
-        TRL 3 · GERMANY · SOVEREIGN MARITIME AUTONOMY
-      </div>
-
-      <div class="hero-grid">
-        <div>
-          <h1 class="hero-title">
-            <span class="hi-red">$80,000 a day.</span> 200 meters of cable. <strong>Humans still trapped at sea.</strong>
-          </h1>
-          <p class="hero-sub">
-            Over 10 Baltic subsea cables and pipelines have been severed since 2022. Pelagic replaces crewed standby boats with a sovereign solar-and-wind surface buoy and a submerged docking station—charging, UV-cleaning, and relaying existing commercial ROVs year-round from shore.
-          </p>
-        </div>
-        <div class="hero-actions">
-          <a href="#explorer" class="btn btn-primary">Explore 3D System ↓</a>
-          <a href="#docking" class="btn btn-secondary">Docking &amp; Endurance</a>
-        </div>
-      </div>
-
-      <div class="hero-ticker mono">
-        <div>
-          <div class="tick-k">Power Survival (2026 Sim)</div>
-          <div class="tick-v">356 / 356 Days (7 Sites)</div>
-        </div>
-        <div>
-          <div class="tick-k">Submerged Dock Depth</div>
-          <div class="tick-v">10–15 m Wave-Isolated</div>
-        </div>
-        <div>
-          <div class="tick-k">Encrypted Stand-Off</div>
-          <div class="tick-v">10+ km Multi-Path Relay</div>
-        </div>
-        <div>
-          <div class="tick-k">Phase 1 Compatibility</div>
-          <div class="tick-v">Third-Party Commercial ROVs</div>
-        </div>
-      </div>
+  <!-- RIGHT-EDGE STEP PROGRESS RAIL -->
+  <aside class="step-rail" id="step-rail">
+    <div class="rail-count mono" id="rail-count">01/10</div>
+    <button type="button" class="rail-arrow" onclick="stepNav(-1)" title="Previous">↑</button>
+    <div class="rail-dots" id="rail-dots"></div>
+    <div class="rail-next-wrap">
+      <div class="rail-next-pill" id="rail-next-pill">Next: <strong>The Buoy</strong></div>
+      <button type="button" class="rail-next-btn" onclick="stepNav(1)" title="Next">↓</button>
     </div>
-  </section>
+  </aside>
 
-  <!-- INTERACTIVE 3D PARALLAX EXPLORER -->
-  <section id="explorer" class="explorer-section">
-    <div class="wrap">
-      <div class="eyebrow mono">
-        <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
-        INTERACTIVE 3D ARCHITECTURE · SCROLL OR DRAG
-      </div>
-      <div class="split-head">
-        <h2 class="h2">One surface buoy. <span>One submerged garage below the waves.</span></h2>
-        <p class="head-note">
-          Drag to orbit the 3D CAD model or click any subsystem below to fly from the solar-and-wind surface relay down to the 12-meter UV-C docking bay.
-        </p>
-      </div>
+  <!-- MOBILE BOTTOM STEPPER -->
+  <div class="mobile-rail">
+    <div class="mobile-pill mono" id="mobile-count">01/10 · Overview</div>
+    <div class="mobile-btns">
+      <button type="button" class="rail-arrow" onclick="stepNav(-1)">↑</button>
+      <button type="button" class="rail-next-btn" onclick="stepNav(1)">↓</button>
+    </div>
+  </div>
 
-      <div class="explorer-grid reveal">
-        <div class="three-wrap" id="three-container">
-          <canvas id="buoy-3d-canvas"></canvas>
-          <div class="three-hud-top mono">
-            <div class="hud-chip">DRAG TO ORBIT · SCROLL PARALLAX ACTIVE</div>
-            <div class="hud-chip" style="color: var(--emerald);">CAD VERIFIED · 0 CHINESE PARTS</div>
+  <!-- PERSISTENT FULL-VIEWPORT 3D WEBGL SCENE (ACT 1: CHAPTERS 01-05) -->
+  <div id="scene-stage">
+    <canvas id="scene-canvas"></canvas>
+    <div class="scene-vignette"></div>
+  </div>
+
+  <!-- 3D-PROJECTED HOTSPOT PINS WITH LEADER LINES -->
+  <div id="hotspot-layer">
+    <div class="pin-3d" id="pin-solar">
+      <div class="pin-dot"></div><div class="pin-line"></div>
+      <div class="pin-label mono"><span>SURFACE HARVEST</span>Solar Roof + 4 kWh</div>
+    </div>
+    <div class="pin-3d" id="pin-wind">
+      <div class="pin-dot"></div><div class="pin-line"></div>
+      <div class="pin-label mono"><span>WINTER BACKUP</span>Helical Wind Rotor</div>
+    </div>
+    <div class="pin-3d" id="pin-relay">
+      <div class="pin-dot"></div><div class="pin-line"></div>
+      <div class="pin-label mono"><span>STAND-OFF COMMS</span>10+ km Encrypted Relay</div>
+    </div>
+    <div class="pin-3d" id="pin-funnel">
+      <div class="pin-dot"></div><div class="pin-line"></div>
+      <div class="pin-label mono"><span>12 M DEPTH</span>600 mm Weathervaning Funnel</div>
+    </div>
+    <div class="pin-3d" id="pin-uv">
+      <div class="pin-dot"></div><div class="pin-line"></div>
+      <div class="pin-label mono"><span>CONTACTLESS BAY</span>Inductive Charge + UV-C Clean</div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 01: HERO -->
+    <section class="chapter" id="ch-01" data-name="Overview">
+      <div class="chapter-inner">
+        <div class="story-card hero-card">
+          <div class="kicker mono">SOVEREIGN MARITIME AUTONOMY · TRL 3 GERMANY</div>
+          <h1>Leave the buoy at sea. <span class="hi-sky">Bring the crew home.</span></h1>
+          <p class="lead">
+            Europe still burns $40k–$80k a day on standby boats just to babysit underwater drones on 200-meter tethers. Pelagic pairs a solar-and-wind surface buoy with a submerged UV-C charging dock—so existing commercial ROVs work year-round from shore.
+          </p>
+          <div class="chip-row mono">
+            <span class="chip">356-day power survival</span>
+            <span class="chip">10–15 m submerged dock</span>
+            <span class="chip">Third-party ROV ready</span>
+            <span class="chip">Zero Chinese hardware</span>
           </div>
-          <div class="three-hud-bottom mono">
-            <div class="depth-indicator" id="cam-readout">
-              VIEW: FULL SYSTEM · +1.85 M TO -12.0 M
+          <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="#ch-02" class="cta-pill">Inspect the 3D system ↓</a>
+            <a href="#ch-08" class="btn-ghost">See hardware photos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: THE SURFACE BUOY -->
+    <section class="chapter" id="ch-02" data-name="The Buoy">
+      <div class="chapter-inner">
+        <div class="story-card">
+          <div class="kicker mono">02 · SURFACE ENERGY &amp; RELAY</div>
+          <h2>Self-powered at sea. <span class="hi-sky">All 356 days.</span></h2>
+          <p class="lead">
+            An octagonal 1.39 m hull carries 8 angled solar panels, a 3-blade helical wind rotor, and 4 kWh of lift-out battery storage. When winter sun drops in the Baltic, wind keeps the system alive.
+          </p>
+          <div class="chip-row mono">
+            <span class="chip">182 kg deployment weight</span>
+            <span class="chip">55–73% winter reserve</span>
+            <span class="chip">40° angled solar roof</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: SEA MESH & ENCRYPTION -->
+    <section class="chapter" id="ch-03" data-name="Sea Mesh">
+      <div class="chapter-inner">
+        <div class="story-card right">
+          <div class="kicker mono">03 · MULTI-NODE SEA MESH</div>
+          <h2>One buoy is a node. <span class="hi-sky">Together, a 10+ km shield.</span></h2>
+          <p class="lead">
+            Drop multiple Pelagic buoys along harbor approaches, wind farms, or subsea cables. They form an encrypted multi-path relay to shore without relying on satellites—and erase all keys in under 10 ms if physically breached.
+          </p>
+          <div class="chip-row mono">
+            <span class="chip">10+ km stand-off</span>
+            <span class="chip">&lt;10 ms tamper key-wipe</span>
+            <span class="chip">Multi-buoy mesh</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: SUBMERGED DOCK PHYSICS -->
+    <section class="chapter" id="ch-04" data-name="Underwater Dock">
+      <div class="chapter-inner">
+        <div class="story-card">
+          <div class="kicker mono">04 · SUBMERGED HYDRODYNAMICS</div>
+          <h2>Calm water at 12 meters. <span class="hi-sky">Built to dock in waves.</span></h2>
+          <p class="lead">
+            Surface waves wreck docking. Suspending the garage 10–15 m down isolates it from 2–4 m swells. Twin rear fins passively weathervane the 600 mm funnel so the ROV always flies straight into the current.
+          </p>
+          <div class="chip-row mono">
+            <span class="chip">95/96 simulated dockings</span>
+            <span class="chip">Up to 4 m surface waves</span>
+            <span class="chip">0.5 m/s current rated</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: CONTACTLESS CHARGING & UV-C -->
+    <section class="chapter" id="ch-05" data-name="Charge & UV-C">
+      <div class="chapter-inner">
+        <div class="story-card right">
+          <div class="kicker mono">05 · ZERO-CONTACT TURNAROUND</div>
+          <h2>Inductive charge. <span class="hi-sky">UV light stops marine growth.</span></h2>
+          <p class="lead">
+            Inside the dark closed garage, the ROV charges without exposed wet metal pins and transfers mission scans up to the buoy. Automated UV-C light cycles keep cameras, sensors, and charging pads clean from algae and barnacles.
+          </p>
+          <div class="chip-row mono">
+            <span class="chip">No wet-mate pins</span>
+            <span class="chip">UV-C biofouling control</span>
+            <span class="chip">1–2 km nightly patrol</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: THE REALITY ON THE WATER -->
+    <section class="chapter act2-section" id="ch-06" data-name="The Problem">
+      <div class="bg-motif">
+        <svg width="760" height="760" viewBox="0 0 760 760" fill="none">
+          <circle cx="380" cy="380" r="120" stroke="currentColor" stroke-width="1"/>
+          <circle cx="380" cy="380" r="220" stroke="currentColor" stroke-width="1"/>
+          <circle cx="380" cy="380" r="320" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="chapter-inner">
+        <div class="center-head">
+          <div class="kicker mono">06 · THE REALITY ON THE WATER</div>
+          <h2>The robot goes underwater. <span class="hi-sky">Humans still hold the line.</span></h2>
+          <p class="lead">Subsea drones solved the dive, but nobody solved the surface support boat.</p>
+        </div>
+        <div class="grid-3">
+          <div class="ui-card">
+            <div class="stat-num mono">$80k/day</div>
+            <h3 style="margin-bottom:8px;">Support vessel burn</h3>
+            <p class="lead" style="font-size:14px;">Offshore wind and subsea teams burn $40k–$80k/day ($300k+ for dive ships) just to idle a boat above an inspection drone.</p>
+          </div>
+          <div class="ui-card">
+            <div class="stat-num mono">200 m</div>
+            <h3 style="margin-bottom:8px;">Zero safe standoff</h3>
+            <p class="lead" style="font-size:14px;">Short tethers trap crews in small boats over 3-meter swells, busy shipping lanes, and contested Baltic waters.</p>
+          </div>
+          <div class="ui-card">
+            <div class="stat-num mono">10+</div>
+            <h3 style="margin-bottom:8px;">Baltic cable incidents</h3>
+            <p class="lead" style="font-size:14px;">Critical European power and internet cables have been dragged or severed since 2022 with no portable sovereign watch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07: ACOUSTIC SEABED WATCH & PRIVACY -->
+    <section class="chapter act2-section" id="ch-07" data-name="Acoustic Watch">
+      <div class="chapter-inner">
+        <div class="center-head">
+          <div class="kicker mono">07 · 24/7 SEABED LISTENING</div>
+          <h2>When sound is the early warning. <span class="hi-sky">Before cables snap.</span></h2>
+          <p class="lead">Continuous underwater acoustic monitoring flags anchor dragging and unscheduled vessels in real time—processed locally on the buoy.</p>
+        </div>
+
+        <div class="wave-card">
+          <div class="wave-top">
+            <div class="mono" style="font-size:12px; color:var(--text-2);">BUOY 04 · HYDROPHONE ARRAY · 12 M DEPTH</div>
+            <div class="live-pill mono"><span class="live-dot"></span> listening</div>
+          </div>
+          <div class="wave-bars" id="wave-bars">
+            <div class="w-tag amber mono" style="left:24%;">propeller cavitation</div>
+            <div class="w-tag red mono" style="left:58%;">anchor-drag signature</div>
+            <div class="w-tag amber mono" style="left:82%;">hull approach</div>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="ui-card"><div class="mono" style="font-size:11px; color:var(--sky); margin-bottom:6px;">EDGE AI</div><h4 style="margin-bottom:4px;">On-buoy detection</h4><p class="lead" style="font-size:13px;">Audio stays local; only verified alerts and short clips go to shore.</p></div>
+          <div class="ui-card"><div class="mono" style="font-size:11px; color:var(--sky); margin-bottom:6px;">TAMPER WIPE</div><h4 style="margin-bottom:4px;">&lt;10 ms key erase</h4><p class="lead" style="font-size:13px;">Opening the hull at sea zeroizes all encryption keys automatically.</p></div>
+          <div class="ui-card"><div class="mono" style="font-size:11px; color:var(--sky); margin-bottom:6px;">SUPPLY CHAIN</div><h4 style="margin-bottom:4px;">Zero-China BOM</h4><p class="lead" style="font-size:13px;">Clean European sourcing built for NATO ports and energy grids.</p></div>
+          <div class="ui-card"><div class="mono" style="font-size:11px; color:var(--sky); margin-bottom:6px;">HUMAN IN LOOP</div><h4 style="margin-bottom:4px;">Change detection</h4><p class="lead" style="font-size:13px;">Software compares nightly scans; an operator confirms every alert.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08: REAL HARDWARE & VEHICLE-AGNOSTIC STRATEGY -->
+    <section class="chapter act2-section" id="ch-08" data-name="Hardware & ROVs">
+      <div class="chapter-inner">
+        <div class="center-head">
+          <div class="kicker mono">08 · PHASE 1: BUOY &amp; DOCK FIRST</div>
+          <h2>Works with existing ROVs today. <span class="hi-sky">Our own drone next.</span></h2>
+          <p class="lead">Instead of forcing customers to replace their fleet, Pelagic sells the sovereign buoy and submerged charging dock for third-party commercial ROVs—with our 20 kg resident drone on the Phase 2 roadmap.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="photo-box">
+            <img src="images/buoy-real.jpg" alt="Pelagic solar and wind buoy in Baltic Sea swells" />
+            <div class="telemetry-pill mono">SURFACE NODE · 182 KG · 4 KWH</div>
+            <div class="ai-bracket" style="top:18%; left:26%; width:46%; height:62%;"></div>
+            <div class="photo-cap">
+              <h3 style="font-size:19px;">Sovereign Solar &amp; Wind Buoy</h3>
+              <p style="font-size:13.5px; color:#cbd5e1;">RIB-deployable surface platform delivering power, GPS, and 10+ km encrypted shore relay.</p>
+            </div>
+          </div>
+          <div class="photo-box">
+            <img src="images/docking-real.jpg" alt="Commercial ROV entering UV-C illuminated submerged docking station" />
+            <div class="telemetry-pill mono">SUBSEA GARAGE · 12 M · UV-C ACTIVE</div>
+            <div class="ai-bracket" style="top:32%; left:14%; width:38%; height:44%; border-color:#facc15;"></div>
+            <div class="photo-cap">
+              <h3 style="font-size:19px;">Submerged UV-C Charging Dock</h3>
+              <p style="font-size:13.5px; color:#cbd5e1;">Acoustic + optical homing into a 600 mm funnel with contactless charging and UV-C cleaning.</p>
             </div>
           </div>
         </div>
-
-        <div class="hotspot-panel">
-          <button type="button" class="hotspot-btn active" onclick="focusCam(0, this)">
-            <div class="hs-kicker mono">01 · SURFACE HARVESTING</div>
-            <div class="hs-title">Solar Roof + Helical Wind Rotor</div>
-            <div class="hs-desc">Octagonal 1.39 m hull with 4 kWh storage, angled solar panels, and vertical wind turbine—keeping winter battery above 55% all year.</div>
-          </button>
-          <button type="button" class="hotspot-btn" onclick="focusCam(1, this)">
-            <div class="hs-kicker mono">02 · SOVEREIGN COMMS &amp; SECURITY</div>
-            <div class="hs-title">10+ km Encrypted Relay &amp; Tamper Wipe</div>
-            <div class="hs-desc">Multi-path encrypted link to shore, multi-buoy sea mesh, 24/7 underwater acoustic watch, and millisecond key-erase on breach.</div>
-          </button>
-          <button type="button" class="hotspot-btn" onclick="focusCam(2, this)">
-            <div class="hs-kicker mono">03 · SUBMERGED HYDRODYNAMICS</div>
-            <div class="hs-title">10–15 m Wave-Isolated Weathervaning Dock</div>
-            <div class="hs-desc">Suspended below surface swell orbital motion. Twin rear fins turn the 600 mm funnel so ROVs always dock straight into the current.</div>
-          </button>
-          <button type="button" class="hotspot-btn" onclick="focusCam(3, this)">
-            <div class="hs-kicker mono">04 · CONTACTLESS TURNAROUND</div>
-            <div class="hs-title">Inductive Charging &amp; UV-C Sanitization</div>
-            <div class="hs-desc">Zero exposed wet metal pins. Closed dark bay with automated UV-C light prevents marine biofouling on optics and charging pads.</div>
-          </button>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- THE REALITY -->
-  <section id="reality" class="wrap reveal">
-    <div class="eyebrow mono">
-      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
-      THE REALITY ON THE WATER
-    </div>
-    <div class="split-head">
-      <h2 class="h2">The robot goes underwater. <span>The worker is left holding the line.</span></h2>
-      <p class="head-note">
-        Subsea vehicles solved the dive, but nobody solved the surface. Operators are still tethered to rough swells, high vessel bills, and untrusted hardware.
-      </p>
-    </div>
+    <!-- 09: 356-DAY ENDURANCE SIMULATION -->
+    <section class="chapter act2-section" id="ch-09" data-name="356-Day Endurance">
+      <div class="chapter-inner">
+        <div class="center-head">
+          <div class="kicker mono">09 · 2026 WEATHER SIMULATION (356 DAYS)</div>
+          <h2>Power never ran out. <span class="hi-sky">Across all 7 Baltic &amp; North Sea sites.</span></h2>
+          <p class="lead">Simulated with hourly 2026 Open-Meteo weather and ocean data for a 1–2 km nightly patrol (3.2 h work window).</p>
+        </div>
 
-    <div class="bento-3">
-      <div class="bento-cell">
-        <div class="metric-big mono" data-count="80" data-prefix="$" data-suffix="k/d">$80k/d</div>
-        <div>
-          <div class="bento-title">Support vessel burn</div>
-          <div class="bento-text">Offshore wind and subsea campaigns routinely burn $40k–$80k/day ($300k+/day for dive ships) just to keep a boat idling above the drone.</div>
-        </div>
-      </div>
-      <div class="bento-cell">
-        <div class="metric-big mono" data-count="200" data-suffix=" m">200 m</div>
-        <div>
-          <div class="bento-title">Zero safe standoff</div>
-          <div class="bento-text">Short data tethers force sailors and technicians into small boats over minefields, 3-meter waves, and busy shipping lanes.</div>
-        </div>
-      </div>
-      <div class="bento-cell">
-        <div class="metric-big mono" data-count="10" data-suffix="+">10+</div>
-        <div>
-          <div class="bento-title">Blind seabed arteries</div>
-          <div class="bento-text">Critical Baltic power and internet cables remain exposed to anchor-drag sabotage with no portable, sovereign European watch.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- THE SHIFT -->
-  <section id="shift" class="wrap divider reveal">
-    <div class="eyebrow mono">
-      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
-      THE SHIFT · VEHICLE-AGNOSTIC INFRASTRUCTURE
-    </div>
-    <div class="split-head">
-      <h2 class="h2">Leave the buoy at sea. <span>Bring the crew home.</span></h2>
-      <p class="head-note">
-        Phase 1 sells the sovereign surface buoy and submerged docking station—compatible today with third-party commercial ROVs, with Pelagic's own resident drone on the Phase 2 roadmap.
-      </p>
-    </div>
-
-    <div class="showcase-grid">
-      <div class="showcase-photo">
-        <img id="tab-img" src="images/buoy-real.jpg" alt="Pelagic solar-and-wind sovereign surface relay buoy operating in Baltic Sea swells" />
-        <div class="showcase-photo-cap">
-          <h3 id="tab-headline">356-day autonomous buoy power</h3>
-          <p id="tab-copy">Solar roof and vertical wind rotor kept battery above 55% across all 7 simulated Baltic &amp; North Sea sites for a full year—powering nightly 1–2 km patrols.</p>
-        </div>
-      </div>
-      <div class="metric-stack">
-        <div class="metric-tile sage">
-          <div class="tile-kicker mono">CREW EXPOSURE</div>
-          <div>
-            <div class="tile-val">0 Crew</div>
-            <div class="tile-sub">Required on the water during routine subsea patrols and inspections.</div>
-          </div>
-        </div>
-        <div class="metric-tile mist">
-          <div class="tile-kicker mono">VESSEL OVERHEAD</div>
-          <div>
-            <div class="tile-val">0 Boats</div>
-            <div class="tile-sub">Eliminates continuous $40k–$80k/day standby vessel charters for persistent harbor &amp; resident turbine watch.</div>
+        <div class="ui-card" style="max-width: 980px; margin: 0 auto;">
+          <div class="grid-2" style="gap: 20px 36px;">
+            <div class="site-row"><div class="site-top"><span>Norderney (North Sea) · 284 work days</span><span class="mono" style="color:var(--sky);">61% min battery</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:61%;"></div></div></div>
+            <div class="site-row"><div class="site-top"><span>German Bight Wind Farms · 237 work days</span><span class="mono" style="color:var(--sky);">64% min battery</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:64%;"></div></div></div>
+            <div class="site-row"><div class="site-top"><span>Rostock Approach · 352 work days</span><span class="mono" style="color:var(--sky);">55% min battery</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:55%;"></div></div></div>
+            <div class="site-row"><div class="site-top"><span>Off Rügen · 354 work days</span><span class="mono" style="color:var(--sky);">56% min battery</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:56%;"></div></div></div>
+            <div class="site-row"><div class="site-top"><span>East of Öland (Sweden) · 297 work days</span><span class="mono" style="color:var(--sky);">65% min battery</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:65%;"></div></div></div>
+            <div class="site-row"><div class="site-top"><span>Off Liepāja (Latvia) · 295 work days</span><span class="mono" style="color:var(--sky);">73% min battery</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:73%;"></div></div></div>
+            <div class="site-row"><div class="site-top"><span>Gulf of Finland · 354 work days</span><span class="mono" style="color:var(--sky);">68% min battery</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:68%;"></div></div></div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="tab-bar">
-      <button class="tab-btn active" onclick="setTab(0, this)">
-        <div class="tab-title">356-day buoy autonomy</div>
-        <div class="tab-desc">Solar + vertical wind keeps power alive all year—55%+ battery reserve even in Baltic winters.</div>
-      </button>
-      <button class="tab-btn" onclick="setTab(1, this)">
-        <div class="tab-title">Dock, charge &amp; UV clean</div>
-        <div class="tab-desc">10–15 m submerged garage with contactless inductive charging and UV-C biofouling protection.</div>
-      </button>
-      <button class="tab-btn" onclick="setTab(2, this)">
-        <div class="tab-title">Encrypted sea mesh</div>
-        <div class="tab-desc">10+ km stand-off command and multi-buoy chaining without satellites.</div>
-      </button>
-      <button class="tab-btn" onclick="setTab(3, this)">
-        <div class="tab-title">Tamper wipe &amp; watch</div>
-        <div class="tab-desc">Millisecond key-erase on physical breach plus 24/7 underwater acoustic monitoring.</div>
-      </button>
-    </div>
-  </section>
-
-  <!-- DOCKING, CHARGING & ENDURANCE -->
-  <section id="docking" class="wrap divider reveal">
-    <div class="eyebrow mono">
-      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
-      SUBMERGED DOCKING, CHARGING &amp; ENDURANCE
-    </div>
-    <div class="split-head">
-      <h2 class="h2">Calm water at 12 meters. <span>Zero-contact charge &amp; UV clean.</span></h2>
-      <p class="head-note">
-        Surface waves make docking impossible. Suspending the dock 10–15 m down isolates entry from 2–4 m waves—achieving 95/96 simulated dockings in up to 0.5 m/s current.
-      </p>
-    </div>
-
-    <div class="dock-stage">
-      <div class="dock-stage-head">
-        <div class="mono" style="font-size: 12px; color: var(--text-1);">
-          AUTONOMOUS DOCKING, INDUCTIVE CHARGING &amp; UV-C CLEANING · 10–15 M DEPTH
-        </div>
-        <div class="dock-mode-btns">
-          <button type="button" class="dock-mode-btn mono active" onclick="setDockMode('photo', this)">Subsea Concept Photo</button>
-          <button type="button" class="dock-mode-btn mono" onclick="setDockMode('sim', this)">Live Physics Sequence</button>
-        </div>
-      </div>
-
-      <div class="dock-viewport">
-        <canvas id="docking-canvas" style="display: none;"></canvas>
-        <img id="docking-photo" src="images/docking-real.jpg" alt="Commercial ROV autonomously entering Pelagic submerged UV-C illuminated docking station at 12 meters depth" />
-        <div class="dock-hud">
-          <div id="dock-phase-label" class="dock-phase-pill mono">
-            SUBSEA DOCK · Contactless inductive charging &amp; UV-C biofouling cycle at 12 m depth
+    <!-- 10: STAGE, PILOT & FOUNDER -->
+    <section class="chapter act2-section" id="ch-10" data-name="Pilot & Contact">
+      <div class="chapter-inner">
+        <div class="final-card">
+          <div class="kicker mono" style="justify-content:center;">10 · TRL 3 IN GERMANY · Q2 2027 PILOTS</div>
+          <h2 style="margin-bottom:16px;">Built for Baltic ports. <span class="hi-sky">Ready for offshore wind &amp; defense.</span></h2>
+          <p class="lead" style="max-width:640px; margin:0 auto 24px;">
+            Founded by <strong style="color:var(--text);">Raihan Soniwala</strong>. Moving from CAD and 356-day ocean simulations to harbor docking trials in Germany—seeking port, wind-farm, and dual-use grant/pre-seed partners.
+          </p>
+          <div class="chip-row mono" style="justify-content:center; margin-bottom:30px;">
+            <span class="chip">Harbor Hull Sweeps</span>
+            <span class="chip">Offshore Wind Monopiles</span>
+            <span class="chip">Subsea Cable Watch</span>
+            <span class="chip">EXIST / Pre-Seed</span>
           </div>
-          <div class="dock-phase-pill mono" style="color: var(--cyan);">
-            356-day power survival · 1–2 km nightly patrol (3.2 h/night)
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="mailto:raihansoniwala@gmail.com" class="cta-pill">Email Founder →</a>
+            <a href="https://www.linkedin.com/in/raihan-edin/" target="_blank" rel="noopener" class="btn-ghost">LinkedIn ↗</a>
+            <button type="button" class="btn-ghost mono" onclick="copyEmail(this)">Copy: raihansoniwala@gmail.com</button>
+            <a href="#ch-01" class="btn-ghost">Back to top ↑</a>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="bento-4">
-      <div class="bento-cell">
-        <div class="metric-big neutral mono" style="font-size: 1.9rem;">356 Days</div>
-        <div>
-          <div class="bento-title">Year-Round Endurance</div>
-          <div class="bento-text">Power never ran out at any of 7 simulated Baltic &amp; North Sea sites in 2026 (1–2 km nightly patrol radius, 3.2 h work window).</div>
-        </div>
-      </div>
-      <div class="bento-cell">
-        <div class="metric-big neutral mono" style="font-size: 1.9rem;">10–15 m</div>
-        <div>
-          <div class="bento-title">Wave-Isolated Docking</div>
-          <div class="bento-text">Wave orbital motion decays with depth; twin fins weathervane the 600 mm funnel so ROVs always enter against 0.5 m/s current.</div>
-        </div>
-      </div>
-      <div class="bento-cell">
-        <div class="metric-big neutral mono" style="font-size: 1.9rem;">UV-C</div>
-        <div>
-          <div class="bento-title">Contactless Charge &amp; Clean</div>
-          <div class="bento-text">Inductive charging eliminates corroding wet pins while a closed dark garage + UV-C cycle stops marine growth on cameras &amp; pads.</div>
-        </div>
-      </div>
-      <div class="bento-cell">
-        <div class="metric-big neutral mono" style="font-size: 1.9rem;">Phase 1→2</div>
-        <div>
-          <div class="bento-title">Buoy &amp; Dock First</div>
-          <div class="bento-text">Compatible today with third-party commercial ROVs to reach revenue fast—with Pelagic's own 20 kg resident drone on the roadmap.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7-Site 2026 Weather Simulation Endurance Card -->
-    <div class="endurance-card">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px;">
-        <div>
-          <div class="mono" style="font-size:11.5px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.06em;">2026 OPEN-METEO WEATHER &amp; OCEAN SIMULATION (356 DAYS)</div>
-          <h3 style="font-size:20px; font-weight:500; margin-top:6px;">Lowest battery level across 7 Baltic &amp; North Sea sites</h3>
-        </div>
-        <div class="mono" style="font-size:12px; color:var(--text-2);">Docked automatically when waves &gt; 1.5 m or current &gt; 0.8 m/s</div>
-      </div>
-      <div class="endurance-grid">
-        <div class="site-row"><div class="site-top"><span>Norderney (North Sea) · 284 work days</span><span class="mono" style="color:var(--emerald);">61% min</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:61%;"></div></div></div>
-        <div class="site-row"><div class="site-top"><span>German Bight Wind Farms · 237 work days</span><span class="mono" style="color:var(--emerald);">64% min</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:64%;"></div></div></div>
-        <div class="site-row"><div class="site-top"><span>Rostock Approach · 352 work days</span><span class="mono" style="color:var(--emerald);">55% min</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:55%;"></div></div></div>
-        <div class="site-row"><div class="site-top"><span>Off Rügen · 354 work days</span><span class="mono" style="color:var(--emerald);">56% min</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:56%;"></div></div></div>
-        <div class="site-row"><div class="site-top"><span>East of Öland (Sweden) · 297 work days</span><span class="mono" style="color:var(--emerald);">65% min</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:65%;"></div></div></div>
-        <div class="site-row"><div class="site-top"><span>Off Liepāja (Latvia) · 295 work days</span><span class="mono" style="color:var(--emerald);">73% min</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:73%;"></div></div></div>
-        <div class="site-row"><div class="site-top"><span>Gulf of Finland · 354 work days</span><span class="mono" style="color:var(--emerald);">68% min</span></div><div class="site-bar-bg"><div class="site-bar-fill" style="width:68%;"></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPLICATIONS -->
-  <section id="applications" class="wrap divider reveal">
-    <div class="eyebrow mono">
-      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
-      DUAL-USE DEPLOYMENT
-    </div>
-    <div class="split-head" style="margin-bottom: 32px;">
-      <h2 class="h2">Built for Baltic defense. <span>Ready for offshore energy.</span></h2>
-    </div>
-
-    <div class="app-list">
-      <div class="app-row">
-        <div class="app-cat mono" style="color: var(--emerald);">2027 BEACHHEAD · PORTS</div>
-        <div class="app-name">Harbor Perimeter &amp; Hull Sweeps</div>
-        <div class="app-note">First commercial wedge: persistent underwater monitoring in busy ports with encrypted feeds straight to port command.</div>
-      </div>
-      <div class="app-row">
-        <div class="app-cat mono" style="color: var(--emerald);">2027 BEACHHEAD · WIND</div>
-        <div class="app-name">Offshore Wind Inspection Contractors</div>
-        <div class="app-note">Enables onshore engineers to run resident underwater monopile checks, slashing continuous $40k–$80k/day vessel standby costs.</div>
-      </div>
-      <div class="app-row">
-        <div class="app-cat mono">EXPANSION · DEFENSE</div>
-        <div class="app-name">Subsea Cable &amp; Pipeline Protection</div>
-        <div class="app-note">Early-warning watch against Baltic anchor-drag sabotage and rapid remote drone verification without risking naval crews.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CURRENT STAGE -->
-  <section id="stage" class="wrap divider reveal">
-    <div class="eyebrow mono">
-      <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
-      CURRENT STAGE &amp; BACKING
-    </div>
-    <div class="split-head">
-      <h2 class="h2">TRL 3 in Germany. <span>Opening pre-seed &amp; pilot partnerships.</span></h2>
-      <p class="head-note">
-        Moving from CAD and 356-day ocean simulation to harbor basin docking trials in Germany in 2027.
-      </p>
-    </div>
-
-    <div class="bento-3">
-      <div class="bento-cell">
-        <div class="metric-big neutral mono">TRL 3</div>
-        <div>
-          <div class="bento-title">CAD &amp; Simulation Validated</div>
-          <div class="bento-text">Full buoy/dock CAD, 95/96 wave-docking simulation, encrypted multi-link relay, and 7-site 2026 energy models complete.</div>
-        </div>
-      </div>
-      <div class="bento-cell">
-        <div class="metric-big neutral mono">Pre-Seed</div>
-        <div>
-          <div class="bento-title">Grants &amp; Dual-Use Capital</div>
-          <div class="bento-text">Pursuing German non-dilutive grants (EXIST / maritime defense) alongside dual-use climate and defense pre-seed partners.</div>
-        </div>
-      </div>
-      <div class="bento-cell">
-        <div class="metric-big neutral mono">Q2 2027</div>
-        <div>
-          <div class="bento-title">Harbor PoC Trials</div>
-          <div class="bento-text">Partnering with European ROV operators, port authorities, and offshore wind contractors for supervised water trials.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer id="contact">
+  <footer>
     <div class="footer-inner">
-      <div>
-        <div class="eyebrow mono">
-          <span class="pixel-glyph"><span class="hi"></span><span></span><span></span><span class="hi"></span></span>
-          FOUNDER &amp; CONTACT
-        </div>
-        <div class="footer-title">Bringing offshore crews home while securing Europe’s seabed.</div>
-        <p style="margin-top: 14px; font-size: 14px; color: var(--text-2); max-width: 540px;">
-          Founded by <strong style="color: var(--text-0); font-weight: 500;">Raihan Soniwala</strong> · Embedded Systems &amp; Maritime Autonomy · Germany (Q1 2027). Design file &amp; pilot brief available on request.
-        </p>
-      </div>
-      <div class="footer-right">
-        <div>Germany · Maritime Autonomy &amp; Seabed Security</div>
-        <div style="margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
-          <a href="mailto:raihansoniwala@gmail.com" class="btn btn-primary">Email Founder</a>
-          <a href="https://www.linkedin.com/in/raihan-edin/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
-          <button type="button" class="btn btn-secondary mono" onclick="copyEmail(this)">Copy: raihansoniwala@gmail.com</button>
-        </div>
-      </div>
+      <div><strong style="color:var(--text);">Pelagic</strong> · Sovereign Maritime Relay &amp; Submerged Docking</div>
+      <div class="mono">Germany · raihansoniwala@gmail.com</div>
     </div>
   </footer>
 
   <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀' : '☾';
+    });
+
     function copyEmail(btn) {
       navigator.clipboard.writeText('raihansoniwala@gmail.com');
       const old = btn.textContent;
@@ -968,414 +915,257 @@
       setTimeout(() => { btn.textContent = old; }, 2000);
     }
 
-    // Hero mouse parallax
-    const heroBg = document.getElementById('hero-parallax');
-    window.addEventListener('mousemove', (e) => {
-      if (!heroBg) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * -14;
-      const y = (e.clientY / window.innerHeight - 0.5) * -10;
-      heroBg.style.transform = `scale(1.06) translate3d(${x}px, ${y}px, 0)`;
+    // Build Right-Edge Step Rail
+    const chapters = Array.from(document.querySelectorAll('.chapter'));
+    const dotsWrap = document.getElementById('rail-dots');
+    chapters.forEach((ch, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'rail-dot' + (idx === 0 ? ' active' : '');
+      dot.title = ch.dataset.name;
+      dot.onclick = () => ch.scrollIntoView({ behavior: 'smooth' });
+      dotsWrap.appendChild(dot);
     });
 
-    // Hero subtle wave lines
-    const hCanvas = document.getElementById('hero-canvas');
-    const hCtx = hCanvas.getContext('2d');
-    let hw, hh, ht = 0;
-    function resizeHero() { hw = hCanvas.width = hCanvas.offsetWidth; hh = hCanvas.height = hCanvas.offsetHeight; }
-    window.addEventListener('resize', resizeHero);
-    resizeHero();
-    function drawHeroWaves() {
-      hCtx.clearRect(0, 0, hw, hh);
-      for (let i = 0; i < 3; i++) {
-        hCtx.beginPath();
-        hCtx.strokeStyle = i === 0 ? 'rgba(56, 189, 248, 0.25)' : 'rgba(203, 213, 225, 0.08)';
-        hCtx.lineWidth = 1;
-        for (let x = 0; x <= hw; x += 20) {
-          const y = hh * (0.62 + i * 0.07) + Math.sin(x * 0.0055 + ht + i * 1.4) * (14 + i * 5);
-          if (x === 0) hCtx.moveTo(x, y); else hCtx.lineTo(x, y);
-        }
-        hCtx.stroke();
-      }
-      ht += 0.014;
-      requestAnimationFrame(drawHeroWaves);
+    let currentIdx = 0;
+    function stepNav(dir) {
+      const next = Math.max(0, Math.min(chapters.length - 1, currentIdx + dir));
+      chapters[next].scrollIntoView({ behavior: 'smooth' });
     }
-    drawHeroWaves();
+
+    // Acoustic Waveform Generator
+    const waveWrap = document.getElementById('wave-bars');
+    const barCount = 54;
+    const bars = [];
+    for (let i = 0; i < barCount; i++) {
+      const b = document.createElement('div');
+      b.className = 'w-bar';
+      b.style.height = (18 + Math.random() * 68) + '%';
+      waveWrap.appendChild(b);
+      bars.push(b);
+    }
+    setInterval(() => {
+      bars.forEach((b, i) => {
+        const spike = (i === 13 || i === 31 || i === 44) ? 28 : 0;
+        b.style.height = Math.min(98, 16 + spike + Math.random() * 62) + '%';
+      });
+    }, 320);
 
     // =========================================================================
-    // THREE.JS INTERACTIVE 3D BUOY + SUBMERGED DOCK + ROV PARALLAX MODEL
+    // FULL-VIEWPORT 3D WEBGL SCENE + SCROLL CAMERA CHOREOGRAPHY + 3D PINS
     // =========================================================================
-    let camTarget = { x: 0, y: -1.3, z: 10.5, lookY: -1.6, label: 'VIEW: FULL SYSTEM · +1.85 M TO -12.0 M' };
-    let userOrbit = { theta: 0.45, phi: 0.15, dragging: false, lastX: 0, lastY: 0 };
-
-    const camPresets = [
-      { x: 0, y: 2.2, z: 5.6, lookY: 1.4, label: 'SURFACE HARVEST · SOLAR ROOF + HELICAL WIND ROTOR' },
-      { x: 0, y: 2.6, z: 4.8, lookY: 2.0, label: 'SOVEREIGN RELAY · 10+ KM ENCRYPTED ANTENNAS & TAMPER WIPE' },
-      { x: 0, y: -4.2, z: 6.4, lookY: -4.5, label: 'SUBMERGED DOCK · 12 M WAVE-ISOLATED WEATHERVANING GARAGE' },
-      { x: 0, y: -4.4, z: 4.4, lookY: -4.5, label: 'CONTACTLESS BAY · INDUCTIVE CHARGE + UV-C SANITIZATION' }
+    const camStates = [
+      { pos: [4.2, 0.8, 9.6], look: [-0.8, -1.5, 0], pins: [] },                          // 01 Hero
+      { pos: [3.1, 2.2, 4.8], look: [-0.9, 1.3, 0], pins: ['pin-solar', 'pin-wind'] },   // 02 Buoy
+      { pos: [5.5, 5.2, 8.2], look: [0.6, 0.4, 0], pins: ['pin-relay'] },                // 03 Sea Mesh
+      { pos: [3.8, -3.6, 5.6], look: [-0.9, -4.4, 0], pins: ['pin-funnel'] },            // 04 Submerged Dock
+      { pos: [2.4, -4.1, 3.8], look: [0.4, -4.4, 0], pins: ['pin-uv'] }                  // 05 Charge & UV-C
     ];
 
-    function focusCam(idx, btn) {
-      document.querySelectorAll('.hotspot-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      camTarget = camPresets[idx];
-      document.getElementById('cam-readout').textContent = camPresets[idx].label;
-    }
+    const sceneStage = document.getElementById('scene-stage');
+    const hotspotLayer = document.getElementById('hotspot-layer');
+    let activeChapter = 0;
 
-    (function init3D() {
+    // IntersectionObserver for 10 Chapters
+    const chObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const idx = chapters.indexOf(entry.target);
+        activeChapter = idx;
+        currentIdx = idx;
+
+        // Update rails
+        const num = String(idx + 1).padStart(2, '0');
+        document.getElementById('rail-count').textContent = `${num}/10`;
+        document.getElementById('mobile-count').textContent = `${num}/10 · ${entry.target.dataset.name}`;
+        document.querySelectorAll('.rail-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+        const nextCh = chapters[Math.min(chapters.length - 1, idx + 1)];
+        document.getElementById('rail-next-pill').innerHTML = idx === chapters.length - 1
+          ? `End: <strong>Book Pilot</strong>`
+          : `Next: <strong>${nextCh.dataset.name}</strong>`;
+
+        // Show 3D stage only in Act 1 (Chapters 01-05)
+        const inAct1 = idx <= 4;
+        sceneStage.style.opacity = inAct1 ? '1' : '0';
+        hotspotLayer.style.opacity = inAct1 ? '1' : '0';
+
+        // Update active 3D pins
+        const activePins = inAct1 ? camStates[idx].pins : [];
+        document.querySelectorAll('.pin-3d').forEach(p => {
+          p.classList.toggle('show', activePins.includes(p.id));
+        });
+      });
+    }, { threshold: 0.45 });
+
+    chapters.forEach(c => chObserver.observe(c));
+
+    // Three.js Scene
+    (function initScene() {
       if (typeof THREE === 'undefined') return;
-      const container = document.getElementById('three-container');
-      const canvas = document.getElementById('buoy-3d-canvas');
+      const canvas = document.getElementById('scene-canvas');
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x05101a, 0.032);
+      scene.fog = new THREE.FogExp2(0x050a14, 0.032);
 
-      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(4.2, 0.8, 9.6);
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setSize(window.innerWidth, window.innerHeight);
 
-      // Lights
-      scene.add(new THREE.AmbientLight(0x94a3b8, 0.75));
-      const sun = new THREE.DirectionalLight(0xe0f2fe, 1.35);
-      sun.position.set(6, 12, 8);
-      scene.add(sun);
-      const uvLight = new THREE.PointLight(0xa78bfa, 2.2, 6);
+      scene.add(new THREE.AmbientLight(0x94a3b8, 0.8));
+      const dirLight = new THREE.DirectionalLight(0xe0f2fe, 1.4);
+      dirLight.position.set(6, 12, 8);
+      scene.add(dirLight);
+      const uvLight = new THREE.PointLight(0xa78bfa, 2.4, 7);
       uvLight.position.set(0, -4.4, 0.2);
       scene.add(uvLight);
 
-      const systemGroup = new THREE.Group();
-      scene.add(systemGroup);
+      const sys = new THREE.Group();
+      scene.add(sys);
 
-      // Materials
-      const mCarbon = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.4 });
+      const mCarbon = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.45 });
       const mYellow = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.15 });
-      const mSolar = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.7, emissive: 0x0c4a6e, emissiveIntensity: 0.35 });
+      const mSolar = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.7, emissive: 0x0c4a6e, emissiveIntensity: 0.4 });
       const mSteel = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.8 });
-      const mUV = new THREE.MeshBasicMaterial({ color: 0xc4b5fd });
 
-      // 1. Octagonal Buoy Hull + Yellow Collar
-      const buoyGroup = new THREE.Group();
-      systemGroup.add(buoyGroup);
-
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.35, 0.45, 8), mYellow);
+      // Main Buoy
+      const buoy = new THREE.Group();
+      sys.add(buoy);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.32, 0.45, 8), mYellow);
       collar.position.y = 0.05;
-      buoyGroup.add(collar);
-
-      const deck = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 1.42, 0.75, 8), mSolar);
-      deck.position.y = 0.65;
-      buoyGroup.add(deck);
-
-      // Mast + Helical Wind Rotor
-      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.1, 12), mSteel);
+      buoy.add(collar);
+      const deck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 1.38, 0.74, 8), mSolar);
+      deck.position.y = 0.64;
+      buoy.add(deck);
+      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 2.1, 12), mSteel);
       mast.position.y = 1.95;
-      buoyGroup.add(mast);
+      buoy.add(mast);
 
-      const rotorGroup = new THREE.Group();
-      rotorGroup.position.y = 2.45;
+      const rotor = new THREE.Group();
+      rotor.position.y = 2.45;
       for (let i = 0; i < 3; i++) {
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.1, 0.22), mCarbon);
-        const angle = (i * Math.PI * 2) / 3;
-        blade.position.set(Math.cos(angle) * 0.42, 0, Math.sin(angle) * 0.42);
-        blade.rotation.y = -angle;
-        blade.rotation.z = 0.22;
-        rotorGroup.add(blade);
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.05, 0.22), mCarbon);
+        const a = (i * Math.PI * 2) / 3;
+        b.position.set(Math.cos(a) * 0.42, 0, Math.sin(a) * 0.42);
+        b.rotation.y = -a; b.rotation.z = 0.22;
+        rotor.add(b);
       }
-      const ringTop = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.02, 8, 24), mSteel);
-      ringTop.rotation.x = Math.PI / 2;
-      ringTop.position.y = 0.52;
-      rotorGroup.add(ringTop);
-      buoyGroup.add(rotorGroup);
+      buoy.add(rotor);
 
-      // Antennas & Beacon
-      const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.02, 0.85, 8), mSteel);
-      ant.position.set(0.65, 1.2, 0.25);
-      buoyGroup.add(ant);
-      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
-      beacon.position.y = 3.08;
-      buoyGroup.add(beacon);
+      // Waterline Grid
+      const water = new THREE.Mesh(
+        new THREE.PlaneGeometry(36, 36, 34, 34).rotateX(-Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: 0.14 })
+      );
+      scene.add(water);
 
-      // Keel
-      const keelRod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 8), mSteel);
-      keelRod.position.y = -0.85;
-      buoyGroup.add(keelRod);
-      const keelWeight = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.25, 12), mCarbon);
-      keelWeight.position.y = -1.55;
-      buoyGroup.add(keelWeight);
+      // Mesh Neighbor Buoy + Relay Beam (for Chapter 03)
+      const buoy2 = buoy.clone();
+      buoy2.position.set(-5.5, 0, -4.5);
+      buoy2.scale.setScalar(0.8);
+      scene.add(buoy2);
+      const meshLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 2.2, 0), new THREE.Vector3(-5.5, 1.8, -4.5)]),
+        new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.75 })
+      );
+      scene.add(meshLine);
 
-      // 2. Waterline Surface Plane
-      const waterGeo = new THREE.PlaneGeometry(24, 24, 28, 28);
-      waterGeo.rotateX(-Math.PI / 2);
-      const waterMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.16 });
-      const waterMesh = new THREE.Mesh(waterGeo, waterMat);
-      scene.add(waterMesh);
+      // Umbilical & Submerged Dock
+      const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 3.8, 8), mSteel);
+      cable.position.y = -2.5;
+      sys.add(cable);
 
-      // 3. Umbilical Cable to Submerged Dock
-      const cableGeo = new THREE.CylinderGeometry(0.025, 0.025, 3.8, 8);
-      const cable = new THREE.Mesh(cableGeo, mSteel);
-      cable.position.set(0, -2.5, 0);
-      systemGroup.add(cable);
-
-      // 4. Submerged Dock at y = -4.5
-      const dockGroup = new THREE.Group();
-      dockGroup.position.set(0, -4.5, 0);
-      systemGroup.add(dockGroup);
-
-      const dockBody = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 0.95), mCarbon);
-      dockGroup.add(dockBody);
-
-      // Yellow protective cage bars
-      const cageTop = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.06, 1.02), mYellow);
-      cageTop.position.y = 0.48;
-      dockGroup.add(cageTop);
-      const cageBot = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.06, 1.02), mYellow);
-      cageBot.position.y = -0.48;
-      dockGroup.add(cageBot);
-
-      // Flared Funnel (left side)
+      const dock = new THREE.Group();
+      dock.position.y = -4.5;
+      sys.add(dock);
+      dock.add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 0.95), mCarbon));
+      const cTop = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.06, 1.02), mYellow); cTop.position.y = 0.48; dock.add(cTop);
+      const cBot = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.06, 1.02), mYellow); cBot.position.y = -0.48; dock.add(cBot);
       const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.78, 0.6, 4), mCarbon);
-      funnel.rotation.z = Math.PI / 2;
-      funnel.rotation.x = Math.PI / 4;
-      funnel.position.x = -1.35;
-      dockGroup.add(funnel);
-
-      // Twin Tail Fins (right side)
-      [-0.38, 0.38].forEach(zPos => {
+      funnel.rotation.z = Math.PI / 2; funnel.rotation.x = Math.PI / 4; funnel.position.x = -1.35;
+      dock.add(funnel);
+      [-0.38, 0.38].forEach(z => {
         const fin = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.55, 0.05), mSteel);
-        fin.position.set(1.15, 0.45, zPos);
-        dockGroup.add(fin);
+        fin.position.set(1.15, 0.45, z);
+        dock.add(fin);
       });
+      const uvTube = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 8), new THREE.MeshBasicMaterial({ color: 0xc4b5fd }));
+      uvTube.rotation.z = Math.PI / 2; uvTube.position.y = 0.36;
+      dock.add(uvTube);
 
-      // UV-C Tube inside bay
-      const uvTube = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 8), mUV);
-      uvTube.rotation.z = Math.PI / 2;
-      uvTube.position.set(0, 0.36, 0);
-      dockGroup.add(uvTube);
+      // Volumetric Optical Homing Cone
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.9, 2.4, 24, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
+      );
+      cone.rotation.z = -Math.PI / 2;
+      cone.position.set(-2.5, -4.5, 0);
+      sys.add(cone);
 
-      // 5. Commercial ROV approaching / docking
-      const rovGroup = new THREE.Group();
-      const rovHull = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.34, 0.42), mYellow);
-      rovGroup.add(rovHull);
-      const rovThruster = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.2, 12), mCarbon);
-      rovThruster.rotation.z = Math.PI / 2;
-      rovThruster.position.x = -0.62;
-      rovGroup.add(rovThruster);
-      rovGroup.position.set(-2.4, -4.5, 0);
-      systemGroup.add(rovGroup);
+      // Commercial ROV
+      const rov = new THREE.Group();
+      rov.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.34, 0.42), mYellow));
+      const thr = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.2, 12), mCarbon);
+      thr.rotation.z = Math.PI / 2; thr.position.x = -0.62;
+      rov.add(thr);
+      rov.position.set(-2.5, -4.5, 0);
+      sys.add(rov);
 
-      // Mouse / Touch Orbit
-      container.addEventListener('pointerdown', (e) => {
-        userOrbit.dragging = true;
-        userOrbit.lastX = e.clientX;
-        userOrbit.lastY = e.clientY;
-      });
-      window.addEventListener('pointerup', () => { userOrbit.dragging = false; });
-      window.addEventListener('pointermove', (e) => {
-        if (!userOrbit.dragging) return;
-        userOrbit.theta += (e.clientX - userOrbit.lastX) * 0.006;
-        userOrbit.phi = Math.max(-0.4, Math.min(0.65, userOrbit.phi + (e.clientY - userOrbit.lastY) * 0.004));
-        userOrbit.lastX = e.clientX;
-        userOrbit.lastY = e.clientY;
-      });
+      // Anchor anchors for 3D-to-2D projected pins
+      const pinAnchors = {
+        'pin-solar': new THREE.Vector3(0.7, 0.7, 0.6),
+        'pin-wind': new THREE.Vector3(0.1, 2.5, 0.3),
+        'pin-relay': new THREE.Vector3(0.0, 2.2, 0.0),
+        'pin-funnel': new THREE.Vector3(-1.35, -4.4, 0.4),
+        'pin-uv': new THREE.Vector3(0.2, -4.2, 0.4)
+      };
+
+      const curLook = new THREE.Vector3(-0.8, -1.5, 0);
+      let t = 0;
 
       window.addEventListener('resize', () => {
-        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
-        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      let t = 0;
-      function animate3D() {
-        requestAnimationFrame(animate3D);
+      function animate() {
+        requestAnimationFrame(animate);
         t += 0.016;
 
-        // Spin wind rotor & bob buoy gently on surface
-        rotorGroup.rotation.y += 0.055;
-        buoyGroup.position.y = Math.sin(t * 1.4) * 0.09;
-        buoyGroup.rotation.z = Math.sin(t * 1.1) * 0.04;
+        rotor.rotation.y += 0.06;
+        buoy.position.y = Math.sin(t * 1.4) * 0.08;
+        buoy.rotation.z = Math.sin(t * 1.1) * 0.035;
 
-        // ROV smooth docking & patrol loop
-        const cycle = (Math.sin(t * 0.45) + 1) * 0.5; // 0..1
-        rovGroup.position.x = -2.8 + cycle * 2.55;
-        rovGroup.position.y = -4.5 + Math.sin(t * 2) * 0.04 * (1 - cycle);
-        uvLight.intensity = cycle > 0.78 ? 2.6 + Math.sin(t * 8) * 0.6 : 0.7;
+        const dockLoop = (Math.sin(t * 0.45) + 1) * 0.5;
+        rov.position.x = -2.8 + dockLoop * 2.55;
+        rov.position.y = -4.5 + Math.sin(t * 2) * 0.04 * (1 - dockLoop);
+        uvLight.intensity = dockLoop > 0.75 ? 2.8 + Math.sin(t * 8) * 0.6 : 0.7;
 
-        // Scroll parallax influence on camera height when not manually dragging
-        const rect = container.getBoundingClientRect();
-        const scrollRatio = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+        const st = camStates[Math.min(activeChapter, 4)];
+        camera.position.x += (st.pos[0] + Math.sin(t * 0.25) * 0.35 - camera.position.x) * 0.05;
+        camera.position.y += (st.pos[1] - camera.position.y) * 0.05;
+        camera.position.z += (st.pos[2] - camera.position.z) * 0.05;
 
-        const radius = camTarget.z;
-        const targetX = Math.sin(userOrbit.theta + t * 0.08) * radius;
-        const targetZ = Math.cos(userOrbit.theta + t * 0.08) * radius;
-        const targetY = camTarget.y + userOrbit.phi * 4 - (scrollRatio - 0.5) * 1.2;
+        curLook.x += (st.look[0] - curLook.x) * 0.05;
+        curLook.y += (st.look[1] - curLook.y) * 0.05;
+        curLook.z += (st.look[2] - curLook.z) * 0.05;
+        camera.lookAt(curLook);
 
-        camera.position.x += (targetX - camera.position.x) * 0.06;
-        camera.position.z += (targetZ - camera.position.z) * 0.06;
-        camera.position.y += (targetY - camera.position.y) * 0.06;
-        camera.lookAt(0, camTarget.lookY, 0);
+        // Project 3D pins to screen
+        if (activeChapter <= 4) {
+          for (const [id, vec] of Object.entries(pinAnchors)) {
+            const el = document.getElementById(id);
+            if (!el || !el.classList.contains('show')) continue;
+            const p = vec.clone().project(camera);
+            el.style.left = ((p.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+            el.style.top = ((-p.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+          }
+        }
 
         renderer.render(scene, camera);
       }
-      animate3D();
+      animate();
     })();
-
-    // =========================================================================
-    // 4-TAB SHOWCASE
-    // =========================================================================
-    const tabs = [
-      {
-        title: "356-day autonomous buoy power",
-        copy: "Solar roof and vertical wind rotor kept battery above 55% across all 7 simulated Baltic & North Sea sites for a full year—powering nightly 1–2 km patrols.",
-        img: "images/buoy-real.jpg",
-        alt: "Pelagic solar-and-wind sovereign surface relay buoy operating in Baltic Sea swells"
-      },
-      {
-        title: "Submerged dock, inductive charge & UV-C clean",
-        copy: "Suspended 10–15 m below waves, the dock charges third-party ROVs without wet metal contacts and runs UV-C cycles to prevent marine biofouling.",
-        img: "images/docking-real.jpg",
-        alt: "Commercial ROV autonomously entering Pelagic submerged UV-C illuminated docking station at 12 meters depth"
-      },
-      {
-        title: "Chain multiple buoys into an encrypted sea mesh",
-        copy: "Deploy multiple Pelagic nodes across coastal or offshore corridors to form a self-healing 10+ km encrypted relay without satellites.",
-        img: "images/mesh.jpg",
-        alt: "Multiple autonomous Pelagic relay units forming a maritime mesh across Baltic swells"
-      },
-      {
-        title: "Instant tamper key-erase & 24/7 seabed watch",
-        copy: "Physical breach zeroizes all encryption keys in milliseconds, while continuous underwater acoustic monitoring flags anchor-drag threats early.",
-        img: "images/tamper.jpg",
-        alt: "Rugged waterproof maritime enclosure with red tamper-detection LED glowing inside"
-      }
-    ];
-
-    let activeTab = 0;
-    let tabTimer = setInterval(() => setTab((activeTab + 1) % tabs.length), 5500);
-    function setTab(idx, btn) {
-      activeTab = idx;
-      const btns = document.querySelectorAll('.tab-btn');
-      btns.forEach(b => { b.classList.remove('active'); void b.offsetWidth; });
-      (btn || btns[idx]).classList.add('active');
-      document.getElementById('tab-headline').textContent = tabs[idx].title;
-      document.getElementById('tab-copy').textContent = tabs[idx].copy;
-      const imgEl = document.getElementById('tab-img');
-      imgEl.style.opacity = '0.35';
-      setTimeout(() => { imgEl.src = tabs[idx].img; imgEl.alt = tabs[idx].alt; imgEl.style.opacity = '1'; }, 150);
-      clearInterval(tabTimer);
-      tabTimer = setInterval(() => setTab((activeTab + 1) % tabs.length), 5500);
-    }
-
-    // =========================================================================
-    // DOCKING SIMULATION TOGGLE
-    // =========================================================================
-    function setDockMode(mode, btn) {
-      document.querySelectorAll('.dock-mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const cvs = document.getElementById('docking-canvas');
-      const img = document.getElementById('docking-photo');
-      const lbl = document.getElementById('dock-phase-label');
-      if (mode === 'photo') {
-        cvs.style.display = 'none';
-        img.style.display = 'block';
-        lbl.textContent = 'SUBSEA DOCK · Contactless inductive charging & UV-C biofouling cycle at 12 m depth';
-      } else {
-        img.style.display = 'none';
-        cvs.style.display = 'block';
-        resizeDock();
-      }
-    }
-
-    const dCanvas = document.getElementById('docking-canvas');
-    const dCtx = dCanvas.getContext('2d');
-    const phaseLabel = document.getElementById('dock-phase-label');
-    let dW = 900, dH = 450, dTime = 0;
-    function resizeDock() {
-      dW = dCanvas.width = dCanvas.offsetWidth || 900;
-      dH = dCanvas.height = dCanvas.offsetHeight || 450;
-    }
-    window.addEventListener('resize', resizeDock);
-    const particles = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), s: 0.7 + Math.random() * 1.4, v: 0.0012 + Math.random() * 0.0018 }));
-    function drawDockingSim() {
-      if (dCanvas.style.display !== 'none') {
-        dCtx.clearRect(0, 0, dW, dH);
-        const grad = dCtx.createLinearGradient(0, 0, 0, dH);
-        grad.addColorStop(0, '#092230'); grad.addColorStop(1, '#03080d');
-        dCtx.fillStyle = grad; dCtx.fillRect(0, 0, dW, dH);
-
-        dCtx.fillStyle = 'rgba(165, 243, 252, 0.22)';
-        particles.forEach(p => { p.x -= p.v; if (p.x < 0) p.x = 1; dCtx.beginPath(); dCtx.arc(p.x * dW, p.y * dH, p.s, 0, Math.PI * 2); dCtx.fill(); });
-
-        const cycle = (dTime % 720) / 720;
-        const dockX = dW * 0.56;
-        const dockY = dH * 0.52 + Math.sin(dTime * 0.03) * 3;
-
-        dCtx.strokeStyle = 'rgba(205, 210, 216, 0.35)'; dCtx.lineWidth = 2;
-        dCtx.beginPath(); dCtx.moveTo(dockX + 60, 0); dCtx.quadraticCurveTo(dockX + 45, dockY * 0.5, dockX + 60, dockY - 46); dCtx.stroke();
-
-        if (cycle < 0.45) {
-          const r = (dTime * 2.2) % 140;
-          dCtx.strokeStyle = `rgba(56, 189, 248, ${Math.max(0, 0.45 - r / 310)})`;
-          dCtx.beginPath(); dCtx.arc(dockX - 65, dockY, r, Math.PI * 0.55, Math.PI * 1.45); dCtx.stroke();
-        }
-
-        dCtx.save(); dCtx.translate(dockX, dockY);
-        dCtx.fillStyle = '#3c3f43'; dCtx.beginPath(); dCtx.moveTo(95, -44); dCtx.lineTo(135, -72); dCtx.lineTo(140, -44); dCtx.closePath(); dCtx.fill();
-        dCtx.fillStyle = '#14181f'; dCtx.strokeStyle = '#eab308'; dCtx.lineWidth = 2; dCtx.fillRect(-65, -44, 170, 88); dCtx.strokeRect(-65, -44, 170, 88);
-        dCtx.fillStyle = '#1f2937'; dCtx.beginPath(); dCtx.moveTo(-65, -44); dCtx.lineTo(-96, -62); dCtx.lineTo(-96, 62); dCtx.lineTo(-65, 44); dCtx.closePath(); dCtx.fill();
-        dCtx.fillStyle = '#fef08a'; dCtx.beginPath(); dCtx.arc(-92, -52, 4, 0, Math.PI * 2); dCtx.arc(-92, 52, 4, 0, Math.PI * 2); dCtx.fill();
-        if (cycle >= 0.5 && cycle < 0.88) {
-          dCtx.fillStyle = `rgba(139, 92, 246, ${0.28 + 0.16 * Math.sin(dTime * 0.15)})`; dCtx.fillRect(-62, -41, 164, 82);
-          dCtx.fillStyle = '#c4b5fd'; dCtx.fillRect(-30, -39, 100, 4);
-          dCtx.fillStyle = '#22c55e'; dCtx.fillRect(-20, 36, 80, 4);
-        }
-        dCtx.restore();
-
-        let rovX, rovY;
-        if (cycle < 0.5) {
-          const p = cycle / 0.5; const ease = 1 - Math.pow(1 - p, 2.5);
-          rovX = dW * 0.14 + (dockX - dW * 0.14 + 12) * ease;
-          rovY = dockY + Math.sin(p * Math.PI * 2) * 14 * (1 - p);
-          phaseLabel.textContent = p < 0.5 ? 'PHASE 01 · Acoustic beacon homing against 0.5 m/s current' : 'PHASE 02 · Optical guide lights & 600 mm funnel alignment';
-        } else if (cycle < 0.88) {
-          rovX = dockX + 12; rovY = dockY;
-          phaseLabel.textContent = 'PHASE 03 · Docked: inductive charging, data upload & UV-C biofouling clean';
-        } else {
-          const p = (cycle - 0.88) / 0.12;
-          rovX = (dockX + 12) - (dockX - dW * 0.14 + 12) * p; rovY = dockY;
-          phaseLabel.textContent = 'PHASE 04 · Patrol release: buoy verified battery & weather window';
-        }
-        dCtx.save(); dCtx.translate(rovX, rovY);
-        dCtx.fillStyle = '#facc15'; dCtx.beginPath(); dCtx.roundRect(-36, -15, 72, 30, 10); dCtx.fill();
-        dCtx.fillStyle = '#334155'; dCtx.fillRect(-44, -9, 8, 18);
-        dCtx.restore();
-        dTime++;
-      }
-      requestAnimationFrame(drawDockingSim);
-    }
-    drawDockingSim();
-
-    // Scroll Reveal & Counters
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          entry.target.querySelectorAll('[data-count]').forEach(el => {
-            if (el.dataset.done) return;
-            el.dataset.done = '1';
-            const target = parseInt(el.dataset.count, 10);
-            const prefix = el.dataset.prefix || '';
-            const suffix = el.dataset.suffix || '';
-            let cur = 0;
-            const step = Math.max(1, Math.ceil(target / 26));
-            const timer = setInterval(() => {
-              cur = Math.min(target, cur + step);
-              el.textContent = prefix + cur + suffix;
-              if (cur >= target) clearInterval(timer);
-            }, 26);
-          });
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
-
 </body>
 </html>
