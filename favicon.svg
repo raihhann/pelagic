@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#060709"/>
-  <rect x="13" y="16" width="4" height="32" fill="#ef4444"/>
-  <rect x="47" y="16" width="4" height="32" fill="#ef4444"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30" fill="#f8fbfd">P</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#060911"/>
+  <path d="M32 11L53 32L32 53L11 32L32 11Z" stroke="#3b82f6" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="32" cy="11" r="4.5" fill="#7dd3fc"/>
+  <circle cx="53" cy="32" r="4.5" fill="#3b82f6"/>
+  <circle cx="32" cy="53" r="4.5" fill="#7dd3fc"/>
+  <circle cx="11" cy="32" r="4.5" fill="#3b82f6"/>
+  <circle cx="32" cy="32" r="3" fill="#f8fafc" opacity="0.9"/>
 </svg>
