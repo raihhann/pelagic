@@ -42,7 +42,7 @@ The robot goes underwater. The worker is left holding the line.
 * **Submerged Wave-Isolated Dock (10–15 m):** Suspended below surface swell orbital motion; twin rear fins weathervane the 600 mm funnel so ROVs always dock against the current.
 * **Contactless Charging & UV-C Cleaning:** Inductive power transfer removes corroding metal pins, while a closed dark garage + automated UV-C light cycle stops marine biofouling.
 * **Encrypted Stand-Off Command (10+ km):** End-to-end encrypted multi-path relay keeps control alive even in contested waters.
-* **Multi-Node Sea Mesh:** Deploy multiple Pelagic buoys in a chain to extend connectivity deep offshore without satellites.
+* **Multi-Node Sea Mesh & Split-Path Security:** Drone control and encryption keys travel over the LoRa sea mesh, while live video streams over satellite or cellular links encrypted with those LoRa-delivered keys.
 * **Instant Tamper Key-Erase:** If the enclosure is opened or breached at sea, all encryption keys are automatically erased in milliseconds.
 * **Continuous Seabed Watch:** 24/7 underwater acoustic monitoring alerts command before critical links are severed.
 * **Zero-China Sovereignty:** Clean European architecture built for ports, offshore energy, and naval defense.
