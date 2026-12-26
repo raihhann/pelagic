@@ -29,21 +29,25 @@ The robot goes underwater. The worker is left holding the line.
 
 ## The Shift: Leave the Buoy at Sea. Bring the Crew Home.
 
-**Pelagic** replaces the manned support boat with a compact, sovereign surface node, keeping operators safely onshore kilometers away.
+**Pelagic** replaces the manned support boat with a sovereign surface buoy and submerged docking station—compatible today with existing commercial ROVs, with our own resident drone on the roadmap.
 
-`SUBSEA: Standard ROV or Seabed Sensor` ➔ `SURFACE BRIDGE: Pelagic Sovereign Relay Node` ➔ `ONSHORE: Remote Command & Tactical Map`
+`SUBSEA: Existing Commercial ROVs (Phase 1)` ➔ `DOCK & BUOY: Pelagic UV Dock + Sovereign Buoy` ➔ `ONSHORE: Encrypted Command & Tactical Map`
 
-*Sold as portable surface relay hardware + annual fleet software license.*
+*Sold initially as sovereign buoy + underwater docking hardware and fleet software license (vehicle-agnostic).*
 
-![Autonomous Pelagic buoy floating at twilight in the Baltic Sea](images/solution.jpg)
+![Pelagic solar-and-wind sovereign surface relay buoy in Baltic Sea swells](images/buoy-real.jpg)
 
 ### What Pelagic Delivers
 * **0 Crew on the Water:** Eliminates continuous $40k–$80k/day standby vessel charters for persistent harbor and resident turbine watch.
+* **Submerged Wave-Isolated Dock (10–15 m):** Suspended below surface swell orbital motion; twin rear fins weathervane the 600 mm funnel so ROVs always dock against the current.
+* **Contactless Charging & UV-C Cleaning:** Inductive power transfer removes corroding metal pins, while a closed dark garage + automated UV-C light cycle stops marine biofouling.
 * **Encrypted Stand-Off Command (10+ km):** End-to-end encrypted multi-path relay keeps control alive even in contested waters.
 * **Multi-Node Sea Mesh:** Deploy multiple Pelagic buoys in a chain to extend connectivity deep offshore without satellites.
 * **Instant Tamper Key-Erase:** If the enclosure is opened or breached at sea, all encryption keys are automatically erased in milliseconds.
 * **Continuous Seabed Watch:** 24/7 underwater acoustic monitoring alerts command before critical links are severed.
 * **Zero-China Sovereignty:** Clean European architecture built for ports, offshore energy, and naval defense.
+
+![Commercial ROV autonomously entering Pelagic UV-C illuminated underwater docking station](images/docking-real.jpg)
 
 ---
 
