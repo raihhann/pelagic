@@ -600,7 +600,7 @@
           <span class="hi-red">$80,000 a day.</span> 200 meters of cable. <strong>Humans still trapped at sea.</strong>
         </h1>
         <p class="hero-sub">
-          Over 10 Baltic subsea cables and pipelines have been severed or dragged since 2022, yet Europe still puts crews in small boats just to operate unmanned underwater drones.
+          Over 10 Baltic subsea cables and pipelines have been severed or dragged since 2022. Pelagic replaces crewed standby boats with a sovereign solar-and-wind surface buoy and a submerged docking station—charging, UV-cleaning, and relaying existing commercial ROVs year-round from shore.
         </p>
       </div>
       <div class="hero-actions">
@@ -707,20 +707,20 @@
 
     <div class="tab-bar">
       <button class="tab-btn active" onclick="setTab(0, this)">
-        <div class="tab-title">Encrypted stand-off</div>
-        <div class="tab-desc">End-to-end encrypted multi-path relay keeps control alive 10+ km from shore.</div>
+        <div class="tab-title">356-day buoy autonomy</div>
+        <div class="tab-desc">Solar + vertical wind keeps power alive all year—55%+ battery reserve even in Baltic winters.</div>
       </button>
       <button class="tab-btn" onclick="setTab(1, this)">
-        <div class="tab-title">Multi-node sea mesh</div>
-        <div class="tab-desc">Deploy multiple buoys in a chain to extend range deep offshore without satellites.</div>
+        <div class="tab-title">Dock, charge &amp; UV clean</div>
+        <div class="tab-desc">10–15 m submerged garage with contactless inductive charging and UV-C biofouling protection.</div>
       </button>
       <button class="tab-btn" onclick="setTab(2, this)">
-        <div class="tab-title">Tamper key-erase</div>
-        <div class="tab-desc">Physical enclosure breach triggers instant automatic key erasure in milliseconds.</div>
+        <div class="tab-title">Encrypted sea mesh</div>
+        <div class="tab-desc">10+ km stand-off command and multi-buoy chaining without satellites.</div>
       </button>
       <button class="tab-btn" onclick="setTab(3, this)">
-        <div class="tab-title">24/7 seabed watch</div>
-        <div class="tab-desc">Continuous underwater acoustic monitoring alerts command before cables snap.</div>
+        <div class="tab-title">Tamper wipe &amp; watch</div>
+        <div class="tab-desc">Millisecond key-erase on physical breach plus 24/7 underwater acoustic monitoring.</div>
       </button>
     </div>
   </section>
@@ -741,23 +741,23 @@
     <div class="dock-stage" style="border-radius: 8px 8px 0 0;">
       <div class="dock-stage-head">
         <div class="mono" style="font-size: 12px; color: var(--bone-400);">
-          AUTONOMOUS DOCKING SEQUENCE · 10–15 M DEPTH · 0.5 M/S CURRENT
+          AUTONOMOUS DOCKING, INDUCTIVE CHARGING &amp; ENDURANCE · 10–15 M DEPTH
         </div>
         <div class="dock-mode-btns">
-          <button type="button" class="dock-mode-btn mono active" onclick="setDockMode('sim', this)">Live Physics Sequence</button>
-          <button type="button" class="dock-mode-btn mono" onclick="setDockMode('photo', this)">Subsea Photo</button>
+          <button type="button" class="dock-mode-btn mono active" onclick="setDockMode('photo', this)">Subsea Concept Photo</button>
+          <button type="button" class="dock-mode-btn mono" onclick="setDockMode('sim', this)">Live Physics Sequence</button>
         </div>
       </div>
 
       <div class="dock-viewport">
-        <canvas id="docking-canvas"></canvas>
-        <img id="docking-photo" src="images/docking-real.jpg" alt="Commercial ROV autonomously entering Pelagic submerged UV-C illuminated docking station at 12 meters depth" />
+        <canvas id="docking-canvas" style="display: none;"></canvas>
+        <img id="docking-photo" src="images/docking-real.jpg" style="display: block;" alt="Commercial ROV autonomously entering Pelagic submerged UV-C illuminated docking station at 12 meters depth" />
         <div class="dock-hud">
           <div id="dock-phase-label" class="dock-phase-pill mono">
-            PHASE 01 · Acoustic beacon homing against 0.5 m/s current
+            SUBSEA DOCK · Contactless inductive charging &amp; UV-C biofouling cycle at 12 m depth
           </div>
           <div class="dock-phase-pill mono" style="color: #a5f3fc;">
-            95/96 simulated dockings · Waves up to 4 m
+            356-day power survival · 1–2 km nightly patrol (3.2 h/night)
           </div>
         </div>
       </div>
@@ -765,31 +765,31 @@
 
     <div class="bento-4">
       <div class="bento-cell">
-        <div class="metric-big neutral mono" style="font-size: 1.9rem;">10–15 m</div>
+        <div class="metric-big neutral mono" style="font-size: 1.9rem;">356 Days</div>
         <div>
-          <div class="bento-title">Wave-Isolated Depth</div>
-          <div class="bento-text">Wave motion decays exponentially with depth. Suspending the dock at 10–15 m isolates entry from 2–4 m surface swells.</div>
+          <div class="bento-title">Year-Round Endurance</div>
+          <div class="bento-text">Never ran out of power at any of 7 simulated Baltic &amp; North Sea sites in 2026 (55–73% lowest battery; 1–2 km / 3.2 h nightly patrols).</div>
         </div>
       </div>
       <div class="bento-cell">
-        <div class="metric-big neutral mono" style="font-size: 1.9rem;">600 mm</div>
+        <div class="metric-big neutral mono" style="font-size: 1.9rem;">10–15 m</div>
         <div>
-          <div class="bento-title">Weathervaning Funnel</div>
-          <div class="bento-text">Twin rear fins turn the dock into the current so ROVs always enter against flow, guided by sound, lights, and a 600 mm funnel.</div>
+          <div class="bento-title">Wave-Isolated Docking</div>
+          <div class="bento-text">Suspended below surface swell orbital motion; twin fins weathervane the 600 mm funnel so ROVs dock against 0.5 m/s current (95/96 sim rate).</div>
         </div>
       </div>
       <div class="bento-cell">
         <div class="metric-big neutral mono" style="font-size: 1.9rem;">UV-C</div>
         <div>
           <div class="bento-title">Contactless Charge &amp; Clean</div>
-          <div class="bento-text">Inductive charging removes corroding metal pins while a closed dark bay + UV-C cycle stops marine biofouling on optics.</div>
+          <div class="bento-text">Inductive charging removes corroding wet pins while a closed dark garage + automated UV-C cycle stops marine growth on optics &amp; pads.</div>
         </div>
       </div>
       <div class="bento-cell">
-        <div class="metric-big neutral mono" style="font-size: 1.9rem;">7 / 7</div>
+        <div class="metric-big neutral mono" style="font-size: 1.9rem;">Phase 1→2</div>
         <div>
-          <div class="bento-title">356-Day Power Survival</div>
-          <div class="bento-text">Solar + wind (and optional wave-heave winch) kept battery above 55% across all 7 simulated Baltic &amp; North Sea sites in 2026.</div>
+          <div class="bento-title">Buoy &amp; Dock First</div>
+          <div class="bento-text">Works today with existing third-party commercial ROVs to reach revenue fast—with Pelagic's own 20 kg resident drone on the Phase 2 roadmap.</div>
         </div>
       </div>
     </div>
@@ -929,28 +929,28 @@
 
     const tabs = [
       {
-        title: "Encrypted command from shore, 10+ km away",
-        copy: "Solar and vertical-wind powered surface buoy relays encrypted control and live feeds to shore—eliminating crewed standby vessels.",
+        title: "356-day autonomous buoy power",
+        copy: "Solar roof and vertical wind rotor kept battery above 55% across all 7 simulated Baltic & North Sea sites for a full year—powering nightly 1–2 km patrols.",
         img: "images/buoy-real.jpg",
         alt: "Pelagic solar-and-wind sovereign surface relay buoy operating in Baltic Sea swells"
       },
       {
-        title: "Chain multiple buoys to extend sea coverage",
-        copy: "Drop multiple Pelagic nodes across coastal or offshore corridors to form a self-healing encrypted mesh, extending range without satellites.",
+        title: "Submerged dock, inductive charge & UV-C clean",
+        copy: "Suspended 10–15 m below waves, the dock charges third-party ROVs without wet metal contacts and runs UV-C cycles to prevent marine biofouling.",
+        img: "images/docking-real.jpg",
+        alt: "Commercial ROV autonomously entering Pelagic submerged UV-C illuminated docking station at 12 meters depth"
+      },
+      {
+        title: "Chain multiple buoys into an encrypted sea mesh",
+        copy: "Deploy multiple Pelagic nodes across coastal or offshore corridors to form a self-healing 10+ km encrypted relay without satellites.",
         img: "images/mesh.jpg",
         alt: "Multiple autonomous Pelagic relay units forming a maritime mesh across Baltic swells"
       },
       {
-        title: "Automatic key-erase on physical tampering",
-        copy: "If an enclosure is opened or tampered with at sea, Pelagic automatically zeroizes all encryption keys in milliseconds to protect mission data.",
+        title: "Instant tamper key-erase & 24/7 seabed watch",
+        copy: "Physical breach zeroizes all encryption keys in milliseconds, while continuous underwater acoustic monitoring flags anchor-drag threats early.",
         img: "images/tamper.jpg",
         alt: "Rugged waterproof maritime enclosure with red tamper-detection LED glowing inside"
-      },
-      {
-        title: "Detect anchor-drag sabotage early",
-        copy: "Continuous underwater acoustic watch flags suspicious vessels and seabed disturbances in real time, before critical links are severed.",
-        img: "images/acoustic.jpg",
-        alt: "Underwater acoustic sensor pod suspended below a floating buoy in Baltic waters"
       }
     ];
 
@@ -1015,10 +1015,11 @@
       if (mode === 'photo') {
         cvs.style.display = 'none';
         img.style.display = 'block';
-        lbl.textContent = 'SUBSEA CONCEPT · Commercial ROV entering UV-C sanitized Pelagic dock';
+        lbl.textContent = 'SUBSEA DOCK · Contactless inductive charging & UV-C biofouling cycle at 12 m depth';
       } else {
         img.style.display = 'none';
         cvs.style.display = 'block';
+        resizeDock();
       }
     }
 
