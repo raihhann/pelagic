@@ -29,7 +29,7 @@ The robot goes underwater. The worker is left holding the line.
 
 ## The Shift: Leave the Buoy at Sea. Bring the Crew Home.
 
-**Pelagic** replaces the manned support boat with a sovereign surface buoy and submerged docking station—compatible today with existing commercial ROVs, with our own resident drone on the roadmap.
+**Pelagic** replaces the manned support boat with a sovereign surface buoy and submerged docking station, compatible today with existing commercial ROVs, with our own resident drone on the roadmap.
 
 `SUBSEA: Existing Commercial ROVs (Phase 1)` ➔ `DOCK & BUOY: Pelagic UV Dock + Sovereign Buoy` ➔ `ONSHORE: Encrypted Command & Tactical Map`
 
